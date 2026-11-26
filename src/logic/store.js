@@ -90,6 +90,23 @@ export const DEFAULT_SUBJECTS = [
     total: 0,
     color: 'text-sao-peach',
     border: 'border-sao-peach',
+    targetPoints: 9, // A+
+    config: {
+      maxMarks: 100,
+      maxISA: 20,
+      maxMSE: 30,
+      maxESE: 50,
+      mseMode: 'AVERAGE', // 'AVERAGE' | 'SINGLE' | 'NONE'
+      isaRule: 'BEST_10_OF_11' // 'ALL' | 'BEST_10_OF_11'
+    },
+    marks: {
+      assignments: [
+        { id: 'asg-m-1', title: 'Tutorial 1', obtained: 9, total: 10 },
+        { id: 'asg-m-2', title: 'Tutorial 2', obtained: 8.5, total: 10 }
+      ],
+      mse1: '',
+      mse2: ''
+    },
     maxMarks: 100,
     maxISA: 20,
     maxMSE: 30,
@@ -115,6 +132,22 @@ export const DEFAULT_SUBJECTS = [
     total: 0,
     color: 'text-sao-pink',
     border: 'border-sao-pink',
+    targetPoints: 9,
+    config: {
+      maxMarks: 75,
+      maxISA: 15,
+      maxMSE: 20,
+      maxESE: 40,
+      mseMode: 'AVERAGE',
+      isaRule: 'ALL'
+    },
+    marks: {
+      assignments: [
+        { id: 'asg-sp-1', title: 'HackerRank Module 1', obtained: 14, total: 15 }
+      ],
+      mse1: '',
+      mse2: ''
+    },
     maxMarks: 75,
     maxISA: 15,
     maxMSE: 20,
@@ -140,6 +173,22 @@ export const DEFAULT_SUBJECTS = [
     total: 0,
     color: 'text-sao-pink',
     border: 'border-sao-pink',
+    targetPoints: 9,
+    config: {
+      maxMarks: 50,
+      maxISA: 25,
+      maxMSE: 0,
+      maxESE: 25,
+      mseMode: 'NONE',
+      isaRule: 'ALL'
+    },
+    marks: {
+      assignments: [
+        { id: 'asg-splab-1', title: 'Practical 1', obtained: 23, total: 25 }
+      ],
+      mse1: '',
+      mse2: ''
+    },
     maxMarks: 50,
     maxISA: 25,
     maxMSE: 0,
@@ -165,6 +214,22 @@ export const DEFAULT_SUBJECTS = [
     total: 0,
     color: 'text-sao-blue',
     border: 'border-sao-blue',
+    targetPoints: 9,
+    config: {
+      maxMarks: 75,
+      maxISA: 15,
+      maxMSE: 20,
+      maxESE: 40,
+      mseMode: 'AVERAGE',
+      isaRule: 'ALL'
+    },
+    marks: {
+      assignments: [
+        { id: 'asg-ecom-1', title: 'Presentation 1', obtained: 13, total: 15 }
+      ],
+      mse1: '',
+      mse2: ''
+    },
     maxMarks: 75,
     maxISA: 15,
     maxMSE: 20,
@@ -190,6 +255,22 @@ export const DEFAULT_SUBJECTS = [
     total: 0,
     color: 'text-sao-blue',
     border: 'border-sao-blue',
+    targetPoints: 9,
+    config: {
+      maxMarks: 50,
+      maxISA: 25,
+      maxMSE: 0,
+      maxESE: 25,
+      mseMode: 'NONE',
+      isaRule: 'ALL'
+    },
+    marks: {
+      assignments: [
+        { id: 'asg-ecomlab-1', title: 'Speech Delivery', obtained: 22, total: 25 }
+      ],
+      mse1: '',
+      mse2: ''
+    },
     maxMarks: 50,
     maxISA: 25,
     maxMSE: 0,
@@ -215,6 +296,22 @@ export const DEFAULT_SUBJECTS = [
     total: 0,
     color: 'text-sao-mint',
     border: 'border-sao-mint',
+    targetPoints: 9,
+    config: {
+      maxMarks: 75,
+      maxISA: 15,
+      maxMSE: 20,
+      maxESE: 40,
+      mseMode: 'AVERAGE',
+      isaRule: 'ALL'
+    },
+    marks: {
+      assignments: [
+        { id: 'asg-em-1', title: 'Statics Problem Set', obtained: 13, total: 15 }
+      ],
+      mse1: '',
+      mse2: ''
+    },
     maxMarks: 75,
     maxISA: 15,
     maxMSE: 20,
@@ -240,6 +337,22 @@ export const DEFAULT_SUBJECTS = [
     total: 0,
     color: 'text-sao-mint',
     border: 'border-sao-mint',
+    targetPoints: 9,
+    config: {
+      maxMarks: 50,
+      maxISA: 25,
+      maxMSE: 0,
+      maxESE: 25,
+      mseMode: 'NONE',
+      isaRule: 'ALL'
+    },
+    marks: {
+      assignments: [
+        { id: 'asg-emlab-1', title: 'Force Polygon Experiment', obtained: 23, total: 25 }
+      ],
+      mse1: '',
+      mse2: ''
+    },
     maxMarks: 50,
     maxISA: 25,
     maxMSE: 0,
@@ -265,6 +378,22 @@ export const DEFAULT_SUBJECTS = [
     total: 0,
     color: 'text-sao-purple',
     border: 'border-sao-purple',
+    targetPoints: 9,
+    config: {
+      maxMarks: 75,
+      maxISA: 15,
+      maxMSE: 20,
+      maxESE: 40,
+      mseMode: 'AVERAGE',
+      isaRule: 'ALL'
+    },
+    marks: {
+      assignments: [
+        { id: 'asg-dlc-1', title: 'Boolean Algebra Quiz', obtained: 13.5, total: 15 }
+      ],
+      mse1: '',
+      mse2: ''
+    },
     maxMarks: 75,
     maxISA: 15,
     maxMSE: 20,
@@ -290,6 +419,22 @@ export const DEFAULT_SUBJECTS = [
     total: 0,
     color: 'text-sao-purple',
     border: 'border-sao-purple',
+    targetPoints: 9,
+    config: {
+      maxMarks: 50,
+      maxISA: 25,
+      maxMSE: 0,
+      maxESE: 25,
+      mseMode: 'NONE',
+      isaRule: 'ALL'
+    },
+    marks: {
+      assignments: [
+        { id: 'asg-dlclab-1', title: 'Breadboard Gate Verification', obtained: 24, total: 25 }
+      ],
+      mse1: '',
+      mse2: ''
+    },
     maxMarks: 50,
     maxISA: 25,
     maxMSE: 0,
@@ -315,6 +460,22 @@ export const DEFAULT_SUBJECTS = [
     total: 0,
     color: 'text-sao-blue',
     border: 'border-sao-blue',
+    targetPoints: 9,
+    config: {
+      maxMarks: 75,
+      maxISA: 15,
+      maxMSE: 20,
+      maxESE: 40,
+      mseMode: 'AVERAGE',
+      isaRule: 'ALL'
+    },
+    marks: {
+      assignments: [
+        { id: 'asg-phy-1', title: 'PBL Milestone 1', obtained: 13, total: 15 }
+      ],
+      mse1: '',
+      mse2: ''
+    },
     maxMarks: 75,
     maxISA: 15,
     maxMSE: 20,
@@ -340,6 +501,22 @@ export const DEFAULT_SUBJECTS = [
     total: 0,
     color: 'text-sao-blue',
     border: 'border-sao-blue',
+    targetPoints: 9,
+    config: {
+      maxMarks: 50,
+      maxISA: 25,
+      maxMSE: 0,
+      maxESE: 25,
+      mseMode: 'NONE',
+      isaRule: 'ALL'
+    },
+    marks: {
+      assignments: [
+        { id: 'asg-phylab-1', title: 'Laser Diffraction Journal', obtained: 23, total: 25 }
+      ],
+      mse1: '',
+      mse2: ''
+    },
     maxMarks: 50,
     maxISA: 25,
     maxMSE: 0,
@@ -364,23 +541,37 @@ function initializeSubjects() {
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed) || parsed.length === 0) return DEFAULT_SUBJECTS;
 
-    // Check if user has modern schema (contains 'vsec01t' or 'bsc10t')
     const isNewSchema = parsed.some(s => s.id === 'vsec01t' || s.id === 'bsc10t');
     if (isNewSchema) {
-      // Merge in any updated AAP metadata if missing
       return DEFAULT_SUBJECTS.map(def => {
         const found = parsed.find(p => p.id === def.id);
         if (!found) return def;
+
+        const mergedConfig = { ...def.config, ...(found.config || {}) };
+        const mergedMarks = {
+          assignments: found.marks?.assignments || def.marks?.assignments || [],
+          mse1: found.marks?.mse1 !== undefined ? found.marks.mse1 : (def.marks?.mse1 || ''),
+          mse2: found.marks?.mse2 !== undefined ? found.marks.mse2 : (def.marks?.mse2 || '')
+        };
+
         return {
           ...def,
           attended: typeof found.attended === 'number' ? found.attended : def.attended,
           total: typeof found.total === 'number' ? found.total : def.total,
+          targetPoints: typeof found.targetPoints === 'number' ? found.targetPoints : (def.targetPoints || 9),
+          credits: typeof found.credits === 'number' ? found.credits : def.credits,
+          config: mergedConfig,
+          marks: mergedMarks,
+          maxMarks: mergedConfig.maxMarks,
+          maxISA: mergedConfig.maxISA,
+          maxMSE: mergedConfig.maxMSE,
+          maxESE: mergedConfig.maxESE,
           aap: found.aap || def.aap
         };
       });
     }
 
-    // Migrate from old 6-subject schema to 11-subject schema preserving attendance in Theory
+    // Migrate from older 6-subject format
     const oldMap = new Map(parsed.map(s => [s.id, s]));
     return DEFAULT_SUBJECTS.map(def => {
       let migratedAttended = 0;
@@ -450,7 +641,7 @@ export function useYuiStore() {
       localStorage.setItem('yui_quests', JSON.stringify(quests));
       localStorage.setItem('yui_winter', JSON.stringify(winterStats));
     } catch {
-      // Storage unavailable or quota reached
+      // Storage quota or disabled
     }
   }, [subjects, holidays, quests, winterStats]);
 
@@ -465,7 +656,6 @@ export function useYuiStore() {
       if (sub.id !== id) return sub;
       const nextAttended = Math.max(0, sub.attended + attendedChange);
       const nextTotal = Math.max(0, sub.total + totalChange);
-      // Ensure attended never exceeds total if total is reduced below attended
       return {
         ...sub,
         attended: Math.min(nextAttended, Math.max(nextTotal, nextAttended)),
@@ -489,10 +679,68 @@ export function useYuiStore() {
     addToast("Record Saved");
   };
 
+  /**
+   * Updates a subject's config (maxMarks, maxISA, maxMSE, maxESE, mseMode, isaRule)
+   */
+  const updateSubjectConfig = (id, configUpdates) => {
+    setSubjects(prev => prev.map(sub => {
+      if (sub.id !== id) return sub;
+      const nextConfig = { ...sub.config, ...configUpdates };
+      return {
+        ...sub,
+        config: nextConfig,
+        maxMarks: Number(nextConfig.maxMarks) || sub.maxMarks,
+        maxISA: Number(nextConfig.maxISA) || sub.maxISA,
+        maxMSE: Number(nextConfig.maxMSE) || sub.maxMSE,
+        maxESE: Number(nextConfig.maxESE) || sub.maxESE
+      };
+    }));
+    addToast("Subject Config Updated");
+  };
+
+  /**
+   * Updates a subject's recorded marks (assignments list, mse1, mse2)
+   */
+  const updateSubjectMarks = (id, marksUpdates) => {
+    setSubjects(prev => prev.map(sub => {
+      if (sub.id !== id) return sub;
+      return {
+        ...sub,
+        marks: { ...sub.marks, ...marksUpdates }
+      };
+    }));
+  };
+
+  /**
+   * Updates an individual subject's targetPoints (grade pointer from 4 to 10)
+   */
+  const updateSubjectTarget = (id, targetPoints) => {
+    setSubjects(prev => prev.map(sub => {
+      if (sub.id !== id) return sub;
+      return {
+        ...sub,
+        targetPoints: Number(targetPoints)
+      };
+    }));
+    addToast("Target Grade Updated");
+  };
+
+  /**
+   * Sets the targetPoints for ALL subjects at once (Global Preset)
+   */
+  const setGlobalTargetPreset = (targetPoints) => {
+    const pts = Number(targetPoints);
+    setSubjects(prev => prev.map(sub => ({
+      ...sub,
+      targetPoints: pts
+    })));
+    addToast(`Global Target Set to ${pts.toFixed(1)} SGPA`);
+  };
+
   const exportData = () => {
     const payload = {
       project: 'YUI_SURVIVAL_HUD',
-      version: '2.0',
+      version: '2.1',
       exportedAt: new Date().toISOString(),
       subjects,
       holidays,
@@ -550,6 +798,10 @@ export function useYuiStore() {
     setWinterStats,
     updateAttendance,
     setDirectAttendance,
+    updateSubjectConfig,
+    updateSubjectMarks,
+    updateSubjectTarget,
+    setGlobalTargetPreset,
     timetable: VIT_TIMETABLE,
     toasts,
     addToast,
@@ -566,8 +818,6 @@ export function calculateAttendanceStatus(attended, total) {
   const percent = Math.round(currentRatio * 100);
 
   if (currentRatio >= 0.75) {
-    // How many classes can be missed while remaining >= 75%
-    // (attended / (total + x)) >= 0.75  =>  x <= (attended / 0.75) - total
     const safeClasses = Math.floor((attended / 0.75) - total);
     return {
       status: 'Safe to skip',
@@ -577,8 +827,6 @@ export function calculateAttendanceStatus(attended, total) {
     };
   }
 
-  // How many consecutive classes must be attended to reach 75%
-  // ((attended + y) / (total + y)) >= 0.75  =>  0.25*y >= 0.75*total - attended  =>  y >= (0.75*total - attended)/0.25
   const mustAttendClasses = Math.ceil((0.75 * total - attended) / 0.25);
   return {
     status: 'Must attend next',

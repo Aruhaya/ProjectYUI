@@ -5,6 +5,7 @@ import LiveHUD from './components/dashboard/LiveHUD';
 import BreachProtocol from './components/predictor/BreachProtocol';
 import WinterArc from './components/calendar/WinterArc';
 import { useYuiStore } from './logic/store';
+import { calculateProjectedSGPA } from './logic/grading';
 import { Volume2 } from 'lucide-react';
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
   const totalClasses = store.subjects.reduce((acc, curr) => acc + curr.total, 0);
   const totalAttended = store.subjects.reduce((acc, curr) => acc + curr.attended, 0);
   const masterHP = totalClasses === 0 ? 100 : (totalAttended / totalClasses) * 100;
+  const masterMP = calculateProjectedSGPA(store.subjects);
 
   return (
     <div className="w-full min-h-screen p-6 md:p-12 relative overflow-x-hidden transition-colors duration-1000 ease-in-out">
@@ -23,8 +25,8 @@ export default function App() {
         <div className="w-64 space-y-2 pointer-events-auto">
           <div className="flex justify-between text-[10px] font-mono"><span className="text-sao-mint font-bold">MASTER HP (ATT)</span><span>{masterHP.toFixed(1)}%</span></div>
           <div className="w-full h-3 bg-sao-surface rounded-r-full overflow-hidden border border-sao-border"><div className="h-full bg-sao-mint shadow-[0_0_10px_#86efac]" style={{width: `${masterHP}%`}}></div></div>
-          <div className="flex justify-between text-[10px] font-mono mt-1"><span className="text-sao-blue font-bold">MASTER MP (SGPA)</span><span>8.42</span></div>
-          <div className="w-4/5 h-2 bg-sao-surface rounded-r-full overflow-hidden border border-sao-border"><div className="h-full bg-sao-blue shadow-[0_0_10px_#93c5fd]" style={{width: '84%'}}></div></div>
+          <div className="flex justify-between text-[10px] font-mono mt-1"><span className="text-sao-blue font-bold">MASTER MP (SGPA)</span><span>{masterMP.toFixed(2)}</span></div>
+          <div className="w-4/5 h-2 bg-sao-surface rounded-r-full overflow-hidden border border-sao-border"><div className="h-full bg-sao-blue shadow-[0_0_10px_#93c5fd]" style={{width: `${Math.min((masterMP / 10) * 100, 100)}%`}}></div></div>
         </div>
         <button className="pointer-events-auto text-sao-text/30 hover:text-sao-blue"><Volume2 size={20}/></button>
       </div>
@@ -43,7 +45,7 @@ export default function App() {
       <div className="max-w-6xl mx-auto z-10 relative pt-12 pb-24">
         {activeTab === 'dashboard' && <LiveHUD store={store} />}
         {activeTab === 'attendance' && <AttendanceEngine store={store} />}
-        {activeTab === 'predictor' && <BreachProtocol subjects={store.subjects} />}
+        {activeTab === 'predictor' && <BreachProtocol store={store} subjects={store.subjects} />}
         {activeTab === 'calendar' && <WinterArc store={store} />}
       </div>
     </div>
