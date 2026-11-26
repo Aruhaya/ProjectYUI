@@ -366,3 +366,120 @@ body {
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #93c5fd;
 }
+
+/* =========================================================================
+   THEME-SPECIFIC UNIQUE ANIMATIONS & ATMOSPHERIC EFFECTS
+   ========================================================================= */
+
+/* 1. SAO Aincrad Crystal & Hex Lattice Animations */
+@keyframes hex-shimmer {
+  0% { background-position: 0 0; }
+  100% { background-position: 64px 64px; }
+}
+
+@keyframes crystal-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
+
+.animate-crystal-float {
+  animation: crystal-float 6s ease-in-out infinite;
+}
+
+.sao-hex-grid {
+  background-image: 
+    linear-gradient(30deg, rgba(147, 197, 253, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(147, 197, 253, 0.05) 87.5%, rgba(147, 197, 253, 0.05)),
+    linear-gradient(150deg, rgba(147, 197, 253, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(147, 197, 253, 0.05) 87.5%, rgba(147, 197, 253, 0.05)),
+    linear-gradient(60deg, rgba(147, 197, 253, 0.03) 25%, transparent 25.5%, transparent 75%, rgba(147, 197, 253, 0.03) 75%, rgba(147, 197, 253, 0.03));
+  background-size: 40px 70px;
+  animation: hex-shimmer 20s linear infinite;
+}
+
+/* 2. Cyberpunk 2077 CRT Scanline & Neon Glitch */
+@keyframes cyber-scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.cyber-scanline-beam {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(180deg, transparent, rgba(252, 238, 10, 0.35), rgba(0, 240, 255, 0.45), transparent);
+  pointer-events: none;
+  z-index: 40;
+  animation: cyber-scanline 7s linear infinite;
+}
+
+@keyframes cyber-glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, -1px); }
+  80% { transform: translate(1px, 2px); }
+}
+
+.animate-cyber-glitch:hover {
+  animation: cyber-glitch 0.25s linear infinite;
+}
+
+/* 3. Persona 5 Phantom Star Pulse & Card Flutter */
+@keyframes star-pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+  50% { transform: scale(1.25) rotate(18deg); opacity: 1; filter: drop-shadow(0 0 8px #ffdd00); }
+}
+
+.animate-star-pulse {
+  animation: star-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes comic-flutter {
+  0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+  50% { transform: rotate(1deg) translateY(-4px); }
+}
+
+.animate-comic-flutter {
+  animation: comic-flutter 4s ease-in-out infinite;
+}
+
+/* 4. Chaldea Arctic Radar Astrolabe & Frost Drift */
+@keyframes chaldea-orbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-chaldea-spin {
+  animation: chaldea-orbit 24s linear infinite;
+}
+
+@keyframes frost-drift {
+  0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+  50% { opacity: 0.6; }
+  100% { transform: translateY(30px) translateX(15px); opacity: 0; }
+}
+
+.animate-frost {
+  animation: frost-drift 5s ease-in-out infinite;
+}
+
+/* 5. Valley Wind Gust & Brass Propeller */
+@keyframes wind-gust {
+  0% { transform: translateX(-100%) scaleY(0.8); opacity: 0; }
+  50% { opacity: 0.45; }
+  100% { transform: translateX(200%) scaleY(1.2); opacity: 0; }
+}
+
+.animate-wind-gust {
+  animation: wind-gust 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes propeller-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-propeller {
+  animation: propeller-spin 3s linear infinite;
+}
