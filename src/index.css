@@ -1,26 +1,106 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Space+Mono:wght@400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* =========================================================================
+   BASE STYLING & DYNAMIC DARK THEME SKINS (Zero Glassmorphism / Pure Cyber)
+   ========================================================================= */
+
 body {
-  @apply bg-sao-bg text-sao-text font-orbitron overflow-x-hidden;
+  @apply bg-sao-bg text-sao-text overflow-x-hidden min-h-screen transition-colors duration-500;
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* 1. THEME: SAO CLASSIC (Aincrad Terminal - Default) */
+[data-theme="sao"] {
+  --theme-bg: #0b1120;
+  --theme-surface: #1e293b;
+  --theme-border: #334155;
+  --theme-accent: #93c5fd;
+  --theme-font-head: 'Orbitron', sans-serif;
+  --theme-font-body: 'Share Tech Mono', monospace;
+}
+[data-theme="sao"] body,
+[data-theme="sao"].app-container {
   background-color: #0b1120;
   background-image: radial-gradient(circle at top left, #152238 0%, #090e17 100%);
-  min-height: 100vh;
+  font-family: var(--theme-font-head);
+}
+[data-theme="sao"] .sao-panel {
+  background-color: #1e293b;
+  border-color: #334155;
+  border-radius: 0.75rem;
+}
+[data-theme="sao"] .sao-panel:hover {
+  border-color: rgba(147, 197, 253, 0.6);
+  box-shadow: 0 0 14px rgba(147, 197, 253, 0.15);
 }
 
-/* Crisp SAO HUD Cyber Panel (Solid dark surface, sci-fi borders, NO glassmorphism / blur) */
+/* 2. THEME: CYBERPUNK 2077 (Netrunner OS / Night City) */
+[data-theme="cyberpunk"] {
+  --theme-bg: #050608;
+  --theme-surface: #0e1017;
+  --theme-border: #262938;
+  --theme-accent: #fcee0a;
+  --theme-font-head: 'Chakra Petch', 'Rajdhani', sans-serif;
+  --theme-font-body: 'Share Tech Mono', monospace;
+}
+[data-theme="cyberpunk"] body,
+[data-theme="cyberpunk"].app-container {
+  background-color: #050608;
+  background-image: 
+    linear-gradient(rgba(252, 238, 10, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 10% 20%, #12141f 0%, #050608 100%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+  font-family: var(--theme-font-head);
+}
+[data-theme="cyberpunk"] .sao-panel {
+  background-color: #0c0e14;
+  border-color: #fcee0a40;
+  border-radius: 0.25rem;
+  box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.1);
+}
+[data-theme="cyberpunk"] .sao-panel:hover {
+  border-color: #fcee0a;
+  box-shadow: 0 0 16px rgba(252, 238, 10, 0.2), inset 0 0 0 1px rgba(0, 240, 255, 0.3);
+}
+
+/* 3. THEME: YORHA MILITARY (NieR:Automata YoRHa Command Console) */
+[data-theme="yorha"] {
+  --theme-bg: #121215;
+  --theme-surface: #1a1a20;
+  --theme-border: #363640;
+  --theme-accent: #e5dec9;
+  --theme-font-head: 'Space Mono', monospace;
+  --theme-font-body: 'Space Mono', monospace;
+}
+[data-theme="yorha"] body,
+[data-theme="yorha"].app-container {
+  background-color: #121215;
+  background-image: 
+    radial-gradient(ellipse at 50% 0%, #1e1e26 0%, #0e0e11 100%);
+  font-family: var(--theme-font-head);
+}
+[data-theme="yorha"] .sao-panel {
+  background-color: #18181f;
+  border-color: #3d3d4a;
+  border-radius: 0.125rem;
+  border-top-width: 2px;
+}
+[data-theme="yorha"] .sao-panel:hover {
+  border-color: #c5a059;
+  box-shadow: 0 0 12px rgba(197, 160, 89, 0.2);
+}
+
+/* Base Panel Rules */
 .sao-panel {
-  @apply bg-sao-surface border border-sao-border rounded-xl shadow-md transition-all duration-300;
+  @apply bg-sao-surface border border-sao-border shadow-md transition-all duration-300;
 }
 
-.sao-panel:hover {
-  @apply border-sao-blue/60 shadow-[0_0_12px_rgba(147,197,253,0.15)];
-}
-
-/* Custom SAO Scrollbar */
+/* Custom Tactical Scrollbars */
 .custom-scrollbar::-webkit-scrollbar {
   width: 5px;
   height: 5px;

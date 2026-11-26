@@ -49,6 +49,7 @@ export function calculateISA(assignments = [], maxISA = 20, isaRule = 'ALL') {
 
   let activeList = valid;
   if (isaRule === 'BEST_10_OF_11' && valid.length > 10) {
+    // Sort descending by percentage score
     activeList = [...valid].sort((a, b) => {
       const scoreA = (Number(a.obtained) || 0) / (Number(a.total) || 1);
       const scoreB = (Number(b.obtained) || 0) / (Number(b.total) || 1);
@@ -121,15 +122,20 @@ export function calculateSafeLine(targetGradePoints, currentISA, currentMSE, max
 }
 
 /**
- * Calculates projected SGPA based on all subjects' targetPoints and credits.
+ * Calculates projected SGPA based on Theory subjects' targetPoints and credits.
+ * (Labs do not have separate target marks).
  * SGPA = sum(targetPoints * credits) / sum(credits)
  */
 export function calculateProjectedSGPA(subjects = []) {
   if (!subjects || subjects.length === 0) return 0;
+  // Exclude Labs from target SGPA calculation
+  const theorySubjects = subjects.filter(s => s.type !== 'LAB');
+  if (theorySubjects.length === 0) return 0;
+
   let totalCredits = 0;
   let totalWeightedPoints = 0;
 
-  for (const s of subjects) {
+  for (const s of theorySubjects) {
     const cred = Number(s.credits) || 0;
     const pts = Number(s.targetPoints) || 9;
     totalCredits += cred;
@@ -194,24 +200,29 @@ function evaluateStressTier(requiredESE, maxESE, isUnreachable = false) {
 
 /**
  * Deterministic Academic Trajectory & Dual-Stage MSE-2 / ESE Target Forecasting Engine.
- * Analyzes attendance consistency, assignment/coursework mastery, and MSE-1 baseline
- * to calculate mathematically optimal and realistically attainable targets for MSE-2 and ESE.
+ * Intelligently detects whether MSE-2 has already been entered:
+ * - If MSE-2 IS INPUT: Locks in the completed in-sem marks and focuses purely on the ESE Final Sprint target.
+ * - If MSE-2 IS PENDING: Forecasts realistic, optimal targets for MSE-2 based on attendance, ISA, and MSE-1.
  */
 export function calculateRealisticTargets(subject, targetPoints = 9) {
   if (!subject) return null;
 
   const isLab = subject.type === 'LAB';
+  if (isLab) {
+    return { hasMSE2: false, isLab: true };
+  }
+
   const config = subject.config || {
-    maxMarks: subject.maxMarks || (isLab ? 50 : 75),
-    maxISA: subject.maxISA || (isLab ? 25 : 15),
-    maxMSE: subject.maxMSE || (isLab ? 0 : 20),
-    maxESE: subject.maxESE || (isLab ? 25 : 40),
-    mseMode: isLab ? 'NONE' : 'AVERAGE',
+    maxMarks: subject.maxMarks || 75,
+    maxISA: subject.maxISA || 15,
+    maxMSE: subject.maxMSE || 20,
+    maxESE: subject.maxESE || 40,
+    mseMode: 'AVERAGE',
     isaRule: subject.id === 'bsc12' ? 'BEST_10_OF_11' : 'ALL'
   };
 
   const marks = subject.marks || { assignments: [], mse1: '', mse2: '' };
-  const maxMSE = Number(config.maxMSE) || 0;
+  const maxMSE = Number(config.maxMSE) || 20;
   const maxESE = Number(config.maxESE) || 40;
   const maxMarks = Number(config.maxMarks) || 75;
   const maxISA = Number(config.maxISA) || 15;
@@ -228,6 +239,10 @@ export function calculateRealisticTargets(subject, targetPoints = 9) {
   const mse1Score = hasMse1 ? Math.min(Math.max(0, Number(marks.mse1) || 0), maxMSE) : null;
   const mse1Ratio = hasMse1 && maxMSE > 0 ? (mse1Score / maxMSE) : null;
 
+  // Check if MSE-2 has already been taken and recorded by the student
+  const isMse2Completed = marks.mse2 !== '' && marks.mse2 !== null && marks.mse2 !== undefined && !isNaN(Number(marks.mse2));
+  const recordedMse2 = isMse2Completed ? Math.min(Math.max(0, Number(marks.mse2) || 0), maxMSE) : null;
+
   // 2. Composite Demonstrated Aptitude Index (Phi: 0.0 to 1.0)
   let compositePhi;
   if (hasMse1) {
@@ -237,57 +252,86 @@ export function calculateRealisticTargets(subject, targetPoints = 9) {
   }
   compositePhi = Math.min(1.0, Math.max(0.25, compositePhi));
 
-  // If Lab or No MSE subject, return direct single-stage analysis
-  if (maxMSE === 0 || config.mseMode === 'NONE') {
-    const safeLine = calculateSafeLine(targetPoints, currentISA, 0, maxMarks, maxESE);
-    const stress = evaluateStressTier(safeLine.requiredESE, maxESE, safeLine.status === 'EXCEEDS_MAX');
-    return {
-      hasMSE2: false,
-      demonstratedAptitude: {
-        attendanceRate: Math.round(attendanceRatio * 100),
-        isaRate: Math.round(isaRatio * 100),
-        mse1Rate: null,
-        compositePhi: Number(compositePhi.toFixed(2))
-      },
-      directESE: {
-        safeLine,
-        stress
-      },
-      insights: [
-        `Lab component with no MSE. 100% of your remaining exam requirement rests on the ESE Practical (${maxESE} M).`,
-        `Current internal ISA standing is ${currentISA}/${maxISA} M (${Math.round(isaRatio * 100)}% mastery).`
-      ]
-    };
-  }
-
-  // 3. Target Marks & Boundary Analysis for Theory Courses with MSE 2
   const targetBracket = GRADING_SCALE.find(g => g.points === targetPoints) || GRADING_SCALE[1];
   const targetTotal = (targetBracket.minPercent / 100) * maxMarks;
   const remainingNeeded = targetTotal - currentISA;
 
+  // =========================================================================
+  // CASE A: MSE-2 IS ALREADY RECORDED (Focus entirely on ESE Final Sprint)
+  // =========================================================================
+  if (isMse2Completed) {
+    const effectiveMse = calculateMSE(marks.mse1, recordedMse2, config.mseMode, maxMSE);
+    const finalInSem = Number((currentISA + effectiveMse).toFixed(2));
+    const safeLine = calculateSafeLine(targetPoints, currentISA, effectiveMse, maxMarks, maxESE);
+    const isUnreachable = safeLine.status === 'EXCEEDS_MAX' || safeLine.status === 'UNATTAINABLE_PASS';
+    const stress = evaluateStressTier(safeLine.requiredESE, maxESE, isUnreachable);
+
+    const minPassingESE = Math.ceil(0.40 * maxESE);
+    const bufferAbovePassFloor = typeof safeLine.requiredESE === 'number'
+      ? safeLine.requiredESE - minPassingESE
+      : 0;
+
+    const insights = [
+      `MSE-2 Completed & Cleared at ${recordedMse2}/${maxMSE} M. In-Sem score is locked in at ${finalInSem}/${maxISA + maxMSE} M.`,
+      `Final Exam Focus: Target Grade ${targetBracket.grade} requires exactly ${safeLine.requiredESE}/${maxESE} M on the final ESE.`
+    ];
+
+    if (bufferAbovePassFloor > 0) {
+      insights.push(
+        `Safety cushion: You need ${bufferAbovePassFloor} marks above the mandatory 40% ESE floor (${minPassingESE} M) to achieve Grade ${targetBracket.grade}.`
+      );
+    } else {
+      insights.push(
+        `Your locked internal standing is strong enough that meeting the mandatory 40% ESE passing floor (${minPassingESE}/${maxESE} M) guarantees your target grade!`
+      );
+    }
+
+    return {
+      hasMSE2: true,
+      isMse2Completed: true,
+      targetGrade: targetBracket.grade,
+      recordedMse2,
+      effectiveMse,
+      finalInSem,
+      maxInSem: maxISA + maxMSE,
+      demonstratedAptitude: {
+        attendanceRate: Math.round(attendanceRatio * 100),
+        isaRate: Math.round(isaRatio * 100),
+        mse1Score: hasMse1 ? mse1Score : null,
+        compositePhi: Number(compositePhi.toFixed(2))
+      },
+      eseSprint: {
+        requiredESE: safeLine.requiredESE,
+        safeLine,
+        stress,
+        maxESE
+      },
+      insights
+    };
+  }
+
+  // =========================================================================
+  // CASE B: MSE-2 IS PENDING (Calculate realistic targets for MSE-2 & ESE)
+  // =========================================================================
   const baseMse1 = hasMse1 ? mse1Score : (compositePhi * maxMSE);
 
   // Absolute Floor for MSE-2: Minimum score such that required ESE <= maxESE
-  // (M1 + M2)/2 + maxESE >= remainingNeeded  =>  (M1 + M2)/2 >= remainingNeeded - maxESE
   const rawFloorMse2 = config.mseMode === 'AVERAGE'
     ? 2 * (remainingNeeded - maxESE) - baseMse1
     : (remainingNeeded - maxESE);
   const floorMse2 = Math.min(maxMSE, Math.max(0, roundToHalf(rawFloorMse2)));
 
   // Realistic Pace Target:
-  // Based on demonstrated composite aptitude + realistic revision boost (5%)
   const rawPaceMse2 = compositePhi * maxMSE * 1.05;
   const paceMse2 = Math.min(maxMSE, Math.max(floorMse2, roundToHalf(rawPaceMse2)));
 
   // Optimized Push Target:
-  // Balances ESE difficulty so required ESE is around 75% of maxESE
   const comfortableESE = 0.75 * maxESE;
   const rawPushMse2 = config.mseMode === 'AVERAGE'
     ? 2 * (remainingNeeded - comfortableESE) - baseMse1
     : (remainingNeeded - comfortableESE);
   const pushMse2 = Math.min(maxMSE, Math.max(paceMse2, roundToHalf(rawPushMse2)));
 
-  // Build Scenario Evaluator
   const buildScenario = (targetMse2, label, scenarioType) => {
     const effectiveMse = calculateMSE(baseMse1, targetMse2, config.mseMode, maxMSE);
     const safeLine = calculateSafeLine(targetPoints, currentISA, effectiveMse, maxMarks, maxESE);
@@ -309,7 +353,6 @@ export function calculateRealisticTargets(subject, targetPoints = 9) {
   const pushScenario = buildScenario(pushMse2, 'Optimal Push', 'PUSH');
   const floorScenario = buildScenario(floorMse2, 'Clutch Floor', 'FLOOR');
 
-  // Pedagogical & Strategic Insights
   const insights = [];
   if (hasMse1) {
     insights.push(
@@ -333,6 +376,7 @@ export function calculateRealisticTargets(subject, targetPoints = 9) {
 
   return {
     hasMSE2: true,
+    isMse2Completed: false,
     targetGrade: targetBracket.grade,
     demonstratedAptitude: {
       attendanceRate: Math.round(attendanceRatio * 100),

@@ -407,15 +407,14 @@ export default function LiveHUD({ store }) {
           </div>
         </div>
 
-        {/* Matrix Grid of Every Subject Node */}
+        {/* Matrix Grid of Theory Subject Nodes (Labs excluded from target scores) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {store.subjects.map((sub) => {
-            const isLab = sub.type === 'LAB';
-            const maxISA = sub.config?.maxISA ?? sub.maxISA ?? (isLab ? 25 : 15);
-            const maxMSE = sub.config?.maxMSE ?? sub.maxMSE ?? (isLab ? 0 : 20);
-            const maxESE = sub.config?.maxESE ?? sub.maxESE ?? (isLab ? 25 : 40);
-            const maxMarks = sub.config?.maxMarks ?? sub.maxMarks ?? (isLab ? 50 : 75);
-            const mseMode = sub.config?.mseMode ?? (isLab ? 'NONE' : 'AVERAGE');
+          {store.subjects.filter(s => s.type !== 'LAB').map((sub) => {
+            const maxISA = sub.config?.maxISA ?? sub.maxISA ?? 15;
+            const maxMSE = sub.config?.maxMSE ?? sub.maxMSE ?? 20;
+            const maxESE = sub.config?.maxESE ?? sub.maxESE ?? 40;
+            const maxMarks = sub.config?.maxMarks ?? sub.maxMarks ?? 75;
+            const mseMode = sub.config?.mseMode ?? 'AVERAGE';
             const isaRule = sub.config?.isaRule ?? (sub.id === 'bsc12' ? 'BEST_10_OF_11' : 'ALL');
             const targetPoints = typeof sub.targetPoints === 'number' ? sub.targetPoints : 9;
 
@@ -443,12 +442,8 @@ export default function LiveHUD({ store }) {
                     <div>
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-bold text-white font-mono">{sub.code}</span>
-                        <span className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${
-                          isLab
-                            ? 'bg-sao-purple/15 text-sao-purple border border-sao-purple/30'
-                            : 'bg-sao-mint/15 text-sao-mint border border-sao-mint/30'
-                        }`}>
-                          {sub.type}
+                        <span className="text-[9px] px-1.5 py-0.2 rounded font-mono bg-sao-mint/15 text-sao-mint border border-sao-mint/30">
+                          THEORY
                         </span>
                       </div>
                       <h4 className="text-xs font-bold text-sao-text/90 mt-0.5 truncate max-w-[170px]" title={sub.name}>
@@ -489,13 +484,26 @@ export default function LiveHUD({ store }) {
                     </div>
                   </div>
 
-                  {/* Dual-Stage MSE-2 & ESE Strategy Indicator */}
+                  {/* Dual-Stage MSE-2 Status & ESE Strategy Indicator */}
                   {(() => {
                     const trajectory = calculateRealisticTargets(sub, targetPoints);
                     if (trajectory?.hasMSE2) {
+                      if (trajectory.isMse2Completed) {
+                        return (
+                          <div className="mt-2.5 flex items-center justify-between text-[11px] bg-sao-mint/10 border border-sao-mint/40 px-2.5 py-1.5 rounded-lg">
+                            <span className="text-sao-mint font-bold flex items-center gap-1">
+                              ✓ MSE-2 LOCKED ({trajectory.recordedMse2}/{maxMSE})
+                            </span>
+                            <div className="flex items-center gap-1 font-bold">
+                              <span className="text-sao-text/60">ESE:</span>
+                              <span className="text-sao-mint">{trajectory.eseSprint.requiredESE}/{maxESE} M</span>
+                            </div>
+                          </div>
+                        );
+                      }
                       return (
                         <div className="mt-2.5 flex items-center justify-between text-[11px] bg-sao-surface/70 px-2.5 py-1.5 rounded-lg border border-sao-border/50">
-                          <span className="text-sao-text/60">Realistic Plan:</span>
+                          <span className="text-sao-text/60">Milestone Plan:</span>
                           <div className="flex items-center gap-1 font-bold">
                             <span className="text-sao-peach">MSE-2: {trajectory.scenarios.pace.targetMse2}/{maxMSE}</span>
                             <span className="text-sao-text/30">→</span>
@@ -504,12 +512,7 @@ export default function LiveHUD({ store }) {
                         </div>
                       );
                     }
-                    return (
-                      <div className="mt-2.5 flex items-center justify-between text-[11px] bg-sao-surface/70 px-2.5 py-1.5 rounded-lg border border-sao-border/50">
-                        <span className="text-sao-text/60">Lab Strategy:</span>
-                        <span className="text-sao-purple font-bold">Direct Practical ESE ({maxESE} M)</span>
-                      </div>
-                    );
+                    return null;
                   })()}
                 </div>
 

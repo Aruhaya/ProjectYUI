@@ -14,7 +14,6 @@ import {
   ShieldAlert,
   Sparkles,
   BookOpen,
-  FlaskConical,
   Settings,
   Target,
   Sliders,
@@ -22,29 +21,33 @@ import {
   Gauge,
   Lightbulb,
   CheckCircle2,
-  Compass
+  Compass,
+  RotateCcw,
+  Zap
 } from 'lucide-react';
 
 let _asgCounter = 8000;
 const generateSafeAsgId = () => `yui-asg-${_asgCounter++}`;
 
 export default function BreachProtocol({ subjects, store }) {
-  const [selectedSubId, setSelectedSubId] = useState(subjects[0]?.id || 'bsc12');
+  // Labs do not get their own target scores; only Theory subjects get target scores
+  const theorySubjects = subjects.filter(s => s.type !== 'LAB');
+
+  const [selectedSubId, setSelectedSubId] = useState(theorySubjects[0]?.id || 'bsc12');
   const [showConfigPanel, setShowConfigPanel] = useState(false);
   const [newAsg, setNewAsg] = useState({ title: '', obtained: '', total: '' });
   const [interactiveMse2, setInteractiveMse2] = useState(null);
 
   // Locate current subject
-  const sub = subjects.find(s => s.id === selectedSubId) || subjects[0];
-  const isLab = sub.type === 'LAB';
+  const sub = theorySubjects.find(s => s.id === selectedSubId) || theorySubjects[0] || subjects[0];
 
   // Config & Marks from state
   const config = sub.config || {
-    maxMarks: sub.maxMarks || 100,
-    maxISA: sub.maxISA || 20,
-    maxMSE: sub.maxMSE || 30,
-    maxESE: sub.maxESE || 50,
-    mseMode: isLab ? 'NONE' : 'AVERAGE',
+    maxMarks: sub.maxMarks || 75,
+    maxISA: sub.maxISA || 15,
+    maxMSE: sub.maxMSE || 20,
+    maxESE: sub.maxESE || 40,
+    mseMode: 'AVERAGE',
     isaRule: sub.id === 'bsc12' ? 'BEST_10_OF_11' : 'ALL'
   };
 
@@ -56,7 +59,7 @@ export default function BreachProtocol({ subjects, store }) {
 
   const targetPoints = typeof sub.targetPoints === 'number' ? sub.targetPoints : 9;
 
-  // Global projected SGPA across all configured subjects
+  // Global projected SGPA calculated across Theory courses
   const projectedSGPA = calculateProjectedSGPA(subjects);
 
   // Effective MSE & ISA
@@ -80,10 +83,13 @@ export default function BreachProtocol({ subjects, store }) {
   // Trajectory & Realistic Targets Engine Analysis
   const trajectory = calculateRealisticTargets(sub, targetPoints);
 
-  // Active simulated MSE-2 for the interactive dual-stage what-if slider
+  // Check if MSE-2 is already entered
+  const isMse2Done = marks.mse2 !== '' && marks.mse2 !== null && marks.mse2 !== undefined && !isNaN(Number(marks.mse2));
+
+  // Active simulated MSE-2 for what-if slider
   const activeSliderValue = interactiveMse2 !== null
     ? interactiveMse2
-    : (marks.mse2 !== '' && marks.mse2 !== undefined
+    : (isMse2Done
         ? Number(marks.mse2)
         : (trajectory?.scenarios?.pace?.targetMse2 ?? Math.round(config.maxMSE * 0.75)));
 
@@ -151,6 +157,15 @@ export default function BreachProtocol({ subjects, store }) {
     store.addToast(`Applied MSE-2 Target: ${targetMse2} M`);
   };
 
+  const resetMse2ForSimulation = () => {
+    store.updateSubjectMarks(selectedSubId, {
+      ...marks,
+      mse2: ''
+    });
+    setInteractiveMse2(null);
+    store.addToast("MSE-2 reset to simulation mode");
+  };
+
   return (
     <div className="space-y-8 animate-fade-in font-mono">
       {/* SECTION HEADER & LIVE PROJECTED SGPA RADAR */}
@@ -160,7 +175,7 @@ export default function BreachProtocol({ subjects, store }) {
             BREACH PROTOCOL: CGPA
           </h2>
           <p className="text-xs text-sao-text/60 mt-1">
-            Exam Safe-Line Predictor & Absolute Grade Forecaster • Dual-Stage MSE-2 & ESE Strategy
+            Exam Safe-Line Predictor & Absolute Grade Forecaster • Theory Target Architecture
           </p>
         </div>
 
@@ -184,7 +199,7 @@ export default function BreachProtocol({ subjects, store }) {
         <div className="flex items-center gap-2">
           <Sliders size={16} className="text-sao-blue" />
           <span className="text-xs font-bold text-sao-text">GLOBAL SGPA PRESET:</span>
-          <span className="text-[11px] text-sao-text/50 hidden md:inline">Batch-assign target pointer across all 11 nodes</span>
+          <span className="text-[11px] text-sao-text/50 hidden md:inline">Batch-assign target pointer across all 6 Theory nodes</span>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -235,7 +250,7 @@ export default function BreachProtocol({ subjects, store }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs text-sao-text/60 block mb-1">SELECT SUBJECT</label>
+                <label className="text-xs text-sao-text/60 block mb-1">SELECT THEORY SUBJECT</label>
                 <select
                   value={selectedSubId}
                   onChange={(e) => {
@@ -244,20 +259,11 @@ export default function BreachProtocol({ subjects, store }) {
                   }}
                   className="w-full bg-sao-bg border border-sao-border rounded-lg p-2.5 text-xs text-sao-text focus:outline-none focus:border-sao-purple font-mono"
                 >
-                  <optgroup label="Theory Components (T)">
-                    {subjects.filter(s => s.type === 'THEORY').map(s => (
-                      <option key={s.id} value={s.id}>
-                        {s.code}: {s.name} ({s.credits} CR • Target: {s.targetPoints || 9} Pt)
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="Practical Lab Components (P)">
-                    {subjects.filter(s => s.type === 'LAB').map(s => (
-                      <option key={s.id} value={s.id}>
-                        {s.code}: {s.name} ({s.credits} CR • Target: {s.targetPoints || 9} Pt)
-                      </option>
-                    ))}
-                  </optgroup>
+                  {theorySubjects.map(s => (
+                    <option key={s.id} value={s.id}>
+                      {s.code}: {s.name} ({s.credits} CR • Target: {s.targetPoints || 9} Pt)
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -336,7 +342,6 @@ export default function BreachProtocol({ subjects, store }) {
                     >
                       <option value="AVERAGE">AVERAGE: (MSE-1 + MSE-2) / 2</option>
                       <option value="SINGLE">SINGLE MSE (MSE-1 Only)</option>
-                      <option value="NONE">NONE (No MSE Scheduled)</option>
                     </select>
                   </div>
                   <div>
@@ -362,69 +367,72 @@ export default function BreachProtocol({ subjects, store }) {
                 <Sparkles size={18} />
                 MID-SEMESTER EVALUATION (MSE)
               </h3>
-              <span className="text-xs text-sao-peach font-bold">
-                Max: {config.maxMSE} Marks
-              </span>
-            </div>
-
-            {config.maxMSE === 0 || config.mseMode === 'NONE' ? (
-              <div className="p-4 rounded-lg bg-sao-bg/60 border border-sao-border/50 text-center">
-                <span className="text-xs text-sao-text/60">
-                  [LAB COMPONENT / NONE] No MSE scheduled. Evaluation is driven by ISA ({config.maxISA} M) and ESE Practical ({config.maxESE} M).
+              <div className="flex items-center gap-2">
+                {isMse2Done && (
+                  <span className="text-[10px] bg-sao-mint/20 text-sao-mint border border-sao-mint/40 px-2 py-0.5 rounded font-bold">
+                    ✓ MSE-2 RECORDED
+                  </span>
+                )}
+                <span className="text-xs text-sao-peach font-bold">
+                  Max: {config.maxMSE} Marks
                 </span>
               </div>
-            ) : (
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-sao-bg/50 p-3 rounded-lg border border-sao-border/50">
-                    <div className="flex justify-between items-center mb-1">
-                      <span className="text-xs text-sao-text/70">MSE-1 Score</span>
-                      <span className="text-[10px] text-sao-text/40">Max {config.maxMSE}</span>
-                    </div>
-                    <input
-                      type="number"
-                      step="0.5"
-                      min="0"
-                      max={config.maxMSE}
-                      placeholder="e.g. 17"
-                      value={marks.mse1}
-                      onChange={(e) => handleMseChange('mse1', e.target.value)}
-                      className="w-full bg-sao-surface border border-sao-border rounded p-2 text-white text-sm font-bold focus:outline-none focus:border-sao-peach"
-                    />
-                  </div>
+            </div>
 
-                  <div className="bg-sao-bg/50 p-3 rounded-lg border border-sao-border/50">
-                    <div className="flex justify-between items-center mb-1">
-                      <span className="text-xs text-sao-text/70">MSE-2 Score</span>
-                      <span className="text-[10px] text-sao-text/40">Max {config.maxMSE}</span>
-                    </div>
-                    <input
-                      type="number"
-                      step="0.5"
-                      min="0"
-                      max={config.maxMSE}
-                      placeholder="e.g. 18"
-                      disabled={config.mseMode === 'SINGLE'}
-                      value={marks.mse2}
-                      onChange={(e) => {
-                        handleMseChange('mse2', e.target.value);
-                        setInteractiveMse2(e.target.value !== '' ? Number(e.target.value) : null);
-                      }}
-                      className="w-full bg-sao-surface border border-sao-border rounded p-2 text-white text-sm font-bold focus:outline-none focus:border-sao-peach disabled:opacity-40"
-                    />
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-sao-bg/50 p-3 rounded-lg border border-sao-border/50">
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="text-xs text-sao-text/70">MSE-1 Score</span>
+                    <span className="text-[10px] text-sao-text/40">Max {config.maxMSE}</span>
                   </div>
+                  <input
+                    type="number"
+                    step="0.5"
+                    min="0"
+                    max={config.maxMSE}
+                    placeholder="e.g. 17"
+                    value={marks.mse1}
+                    onChange={(e) => handleMseChange('mse1', e.target.value)}
+                    className="w-full bg-sao-surface border border-sao-border rounded p-2 text-white text-sm font-bold focus:outline-none focus:border-sao-peach"
+                  />
                 </div>
 
-                <div className="flex justify-between items-center bg-sao-bg/70 px-4 py-2.5 rounded-lg border border-sao-peach/30 text-xs">
-                  <span className="text-sao-text/70">
-                    Effective MSE ({config.mseMode}):
-                  </span>
-                  <span className="text-sm font-bold text-sao-peach font-orbitron">
-                    {effectiveMSE} <span className="text-xs text-sao-text/40">/ {config.maxMSE} M</span>
-                  </span>
+                <div className="bg-sao-bg/50 p-3 rounded-lg border border-sao-border/50">
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="text-xs text-sao-text/70">MSE-2 Score</span>
+                    <span className="text-[10px] text-sao-text/40">Max {config.maxMSE}</span>
+                  </div>
+                  <input
+                    type="number"
+                    step="0.5"
+                    min="0"
+                    max={config.maxMSE}
+                    placeholder="e.g. 18"
+                    disabled={config.mseMode === 'SINGLE'}
+                    value={marks.mse2}
+                    onChange={(e) => {
+                      handleMseChange('mse2', e.target.value);
+                      setInteractiveMse2(e.target.value !== '' ? Number(e.target.value) : null);
+                    }}
+                    className={`w-full bg-sao-surface border rounded p-2 text-sm font-bold focus:outline-none ${
+                      isMse2Done
+                        ? 'border-sao-mint text-sao-mint shadow-[0_0_8px_rgba(134,239,172,0.2)]'
+                        : 'border-sao-border text-white focus:border-sao-peach'
+                    }`}
+                  />
                 </div>
               </div>
-            )}
+
+              <div className="flex justify-between items-center bg-sao-bg/70 px-4 py-2.5 rounded-lg border border-sao-peach/30 text-xs">
+                <span className="text-sao-text/70">
+                  Effective MSE ({config.mseMode}):
+                </span>
+                <span className="text-sm font-bold text-sao-peach font-orbitron">
+                  {effectiveMSE} <span className="text-xs text-sao-text/40">/ {config.maxMSE} M</span>
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* 3. PERSISTENT ISA ASSIGNMENTS & RULES */}
@@ -521,7 +529,7 @@ export default function BreachProtocol({ subjects, store }) {
 
             <div className="relative z-10 pt-2">
               <div className="flex items-center justify-center gap-1.5 text-sao-text/50 text-[11px] uppercase tracking-widest">
-                {isLab ? <FlaskConical size={14} className="text-sao-purple" /> : <BookOpen size={14} className="text-sao-blue" />}
+                <BookOpen size={14} className="text-sao-blue" />
                 <span>{sub.code} • REQUIRED ESE TARGET</span>
               </div>
               <p className="text-xs text-sao-purple font-bold mt-1">
@@ -598,189 +606,299 @@ export default function BreachProtocol({ subjects, store }) {
 
       </div>
 
-      {/* DUAL-STAGE MSE-2 & ESE REALISTIC TARGET OPTIMIZER */}
+      {/* DUAL-STAGE TARGET SYSTEM: DETECTS IF MSE-2 IS ENTERED OR PENDING */}
       {trajectory?.hasMSE2 && (
         <div className="sao-panel p-6 border-t-2 border-sao-mint space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-sao-border pb-3">
-            <div>
-              <div className="flex items-center gap-2">
-                <Compass size={20} className="text-sao-mint" />
-                <h3 className="text-xl font-bold font-orbitron text-white tracking-wide">
-                  MSE-2 & ESE DUAL-STAGE TARGET STRATEGY
-                </h3>
-              </div>
-              <p className="text-xs text-sao-text/60 mt-0.5">
-                Deterministic Academic Trajectory Forecaster • Balances In-Sem Exam Push vs Final Exam Pressure
-              </p>
-            </div>
-
-            {/* Observed Academic Aptitude Foundation */}
-            <div className="flex items-center gap-3 bg-sao-bg/80 px-4 py-2 rounded-xl border border-sao-mint/40 text-xs">
-              <Gauge size={16} className="text-sao-mint" />
-              <div className="flex items-center gap-3">
+          
+          {/* CASE 1: MSE-2 HAS ALREADY BEEN COMPLETED */}
+          {trajectory.isMse2Completed ? (
+            <div className="space-y-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-sao-border pb-3">
                 <div>
-                  <span className="text-[10px] text-sao-text/50 block">ATTENDANCE</span>
-                  <span className="font-bold text-white">{trajectory.demonstratedAptitude.attendanceRate}%</span>
-                </div>
-                <div className="border-l border-sao-border pl-3">
-                  <span className="text-[10px] text-sao-text/50 block">COURSEWORK</span>
-                  <span className="font-bold text-sao-mint">{trajectory.demonstratedAptitude.isaRate}%</span>
-                </div>
-                <div className="border-l border-sao-border pl-3">
-                  <span className="text-[10px] text-sao-text/50 block">MSE-1 BASE</span>
-                  <span className="font-bold text-sao-peach">
-                    {trajectory.demonstratedAptitude.mse1Score !== null
-                      ? `${trajectory.demonstratedAptitude.mse1Score} M`
-                      : 'Pending'}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* 3 Strategic Milestone Scenarios */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {[
-              {
-                scenario: trajectory.scenarios.pace,
-                color: 'border-sao-blue/50 hover:border-sao-blue',
-                accent: 'text-sao-blue',
-                subtitle: 'Based on observed coursework consistency and revision pace'
-              },
-              {
-                scenario: trajectory.scenarios.push,
-                color: 'border-sao-mint/60 hover:border-sao-mint bg-sao-mint/5',
-                accent: 'text-sao-mint',
-                subtitle: 'Recommended push to bring ESE requirement into safe comfort zone'
-              },
-              {
-                scenario: trajectory.scenarios.floor,
-                color: 'border-sao-peach/50 hover:border-sao-peach',
-                accent: 'text-sao-peach',
-                subtitle: 'Absolute minimum viable MSE-2 to keep this target alive on ESE'
-              }
-            ].map(({ scenario, color, accent, subtitle }) => (
-              <div
-                key={scenario.type}
-                className={`p-4 rounded-xl bg-sao-bg/70 border ${color} flex flex-col justify-between space-y-3 transition-all`}
-              >
-                <div>
-                  <div className="flex justify-between items-start mb-1">
-                    <span className={`text-xs font-bold font-orbitron uppercase ${accent}`}>
-                      {scenario.label}
-                    </span>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${scenario.stress.color}`}>
-                      {scenario.stress.label}
-                    </span>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 size={20} className="text-sao-mint" />
+                    <h3 className="text-xl font-bold font-orbitron text-white tracking-wide">
+                      MSE-2 COMPLETE • ESE FINAL SPRINT ROADMAP
+                    </h3>
                   </div>
-                  <p className="text-[11px] text-sao-text/50 leading-relaxed mb-3">
-                    {subtitle}
+                  <p className="text-xs text-sao-text/60 mt-0.5">
+                    In-Semester evaluations finalized. Pure focus on terminal ESE target execution.
                   </p>
+                </div>
 
-                  <div className="space-y-2 bg-sao-surface/60 p-3 rounded-lg border border-sao-border/40 text-xs">
-                    <div className="flex justify-between">
-                      <span className="text-sao-text/60">Target MSE-2:</span>
-                      <span className="font-bold text-white font-orbitron">
-                        {scenario.targetMse2} <span className="text-sao-text/40">/ {config.maxMSE} M</span>
+                <div className="flex items-center gap-3">
+                  <div className="bg-sao-bg/80 px-4 py-2 rounded-xl border border-sao-mint/40 text-xs flex items-center gap-2">
+                    <Zap size={15} className="text-sao-mint" />
+                    <div>
+                      <span className="text-[10px] text-sao-text/50 block">FINAL IN-SEM STANDING</span>
+                      <span className="font-bold text-sao-mint font-orbitron">
+                        {trajectory.finalInSem} / {trajectory.maxInSem} M
                       </span>
                     </div>
+                  </div>
+
+                  <button
+                    onClick={resetMse2ForSimulation}
+                    className="p-2 bg-sao-bg border border-sao-border hover:border-sao-peach text-sao-text/60 hover:text-sao-peach rounded-xl text-xs flex items-center gap-1.5 transition-colors"
+                    title="Clear MSE-2 to re-simulate target scenarios"
+                  >
+                    <RotateCcw size={14} />
+                    <span className="hidden sm:inline">SIMULATE AGAIN</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Sprint Summary Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="bg-sao-bg/70 p-4 rounded-xl border border-sao-border space-y-2">
+                  <span className="text-[10px] text-sao-text/50 uppercase block">LOCKED IN-SEM MATRIX</span>
+                  <div className="space-y-1.5 text-xs">
                     <div className="flex justify-between">
-                      <span className="text-sao-text/60">Effective Averaged MSE:</span>
-                      <span className="font-bold text-sao-peach font-orbitron">
-                        {scenario.effectiveMse} <span className="text-sao-text/40">/ {config.maxMSE} M</span>
-                      </span>
+                      <span className="text-sao-text/60">MSE-1 Score:</span>
+                      <span className="font-bold text-white">{marks.mse1 || 0} / {config.maxMSE} M</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sao-text/60">MSE-2 Cleared:</span>
+                      <span className="font-bold text-sao-mint">{trajectory.recordedMse2} / {config.maxMSE} M</span>
                     </div>
                     <div className="flex justify-between pt-1 border-t border-sao-border/40">
-                      <span className="text-sao-text/70">Required ESE Finals:</span>
-                      <span className={`font-bold font-orbitron ${
-                        typeof scenario.requiredESE === 'number' && scenario.requiredESE > config.maxESE
-                          ? 'text-red-400'
-                          : 'text-sao-mint'
-                      }`}>
-                        {scenario.requiredESE} <span className="text-sao-text/40">/ {config.maxESE} M</span>
-                      </span>
+                      <span className="text-sao-text/70">Averaged MSE Component:</span>
+                      <span className="font-bold text-sao-peach">{trajectory.effectiveMse} / {config.maxMSE} M</span>
                     </div>
                   </div>
                 </div>
 
-                <button
-                  onClick={() => applyScenarioTarget(scenario.targetMse2)}
-                  className={`w-full py-1.5 rounded-lg border text-xs font-bold font-orbitron transition-all flex items-center justify-center gap-1.5 ${
-                    marks.mse2 === scenario.targetMse2
-                      ? 'bg-sao-mint text-sao-bg border-sao-mint'
-                      : 'bg-sao-surface border-sao-border text-sao-text/70 hover:text-white hover:border-sao-blue'
-                  }`}
-                >
-                  <CheckCircle2 size={13} />
-                  <span>{marks.mse2 === scenario.targetMse2 ? 'ACTIVE TARGET' : 'APPLY AS TARGET'}</span>
-                </button>
-              </div>
-            ))}
-          </div>
+                <div className="bg-sao-bg/70 p-4 rounded-xl border border-sao-mint/50 space-y-2 flex flex-col justify-between">
+                  <div>
+                    <span className="text-[10px] text-sao-text/50 uppercase block">TERMINAL ESE TARGET</span>
+                    <div className="flex items-baseline gap-2 mt-1">
+                      <span className="text-3xl font-bold font-orbitron text-sao-mint">
+                        {trajectory.eseSprint.requiredESE}
+                      </span>
+                      <span className="text-xs text-sao-text/50">/ {trajectory.eseSprint.maxESE} M</span>
+                    </div>
+                  </div>
+                  <div className="pt-2">
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${trajectory.eseSprint.stress.color}`}>
+                      {trajectory.eseSprint.stress.label} • {trajectory.eseSprint.stress.description}
+                    </span>
+                  </div>
+                </div>
 
-          {/* Interactive Dual-Stage What-If Slider Simulator */}
-          <div className="p-4 rounded-xl bg-sao-bg/80 border border-sao-border space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <TrendingUp size={16} className="text-sao-blue" />
-                <span className="text-xs font-bold text-white">INTERACTIVE MSE-2 WHAT-IF SIMULATOR</span>
+                <div className="bg-sao-bg/70 p-4 rounded-xl border border-sao-border space-y-2 flex flex-col justify-between">
+                  <div>
+                    <span className="text-[10px] text-sao-text/50 uppercase block">TARGET OUTCOME</span>
+                    <p className="text-xs font-bold text-white mt-1">
+                      Grade {trajectory.targetGrade} ({targetPoints} Points)
+                    </p>
+                    <p className="text-[11px] text-sao-text/60 mt-0.5">
+                      Overall passing total required: {minPassingTotal} / {config.maxMarks} M
+                    </p>
+                  </div>
+                  <div className="text-[11px] text-sao-text/50 bg-sao-surface/60 p-2 rounded">
+                    Mandatory ESE Floor: <span className="text-sao-purple font-bold">{minPassingESE} / {config.maxESE} M</span>
+                  </div>
+                </div>
               </div>
-              <span className="text-xs text-sao-blue font-bold font-orbitron">
-                Simulated MSE-2: {activeSliderValue} / {config.maxMSE} M
-              </span>
-            </div>
 
-            <input
-              type="range"
-              min="0"
-              max={config.maxMSE}
-              step="0.5"
-              value={activeSliderValue}
-              onChange={(e) => {
-                const val = Number(e.target.value);
-                setInteractiveMse2(val);
-                store.updateSubjectMarks(selectedSubId, {
-                  ...marks,
-                  mse2: val
-                });
-              }}
-              className="w-full accent-sao-blue cursor-pointer h-1.5 bg-sao-surface rounded-lg"
-            />
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-1">
-              <div className="bg-sao-surface p-2 rounded-lg border border-sao-border/50 text-center">
-                <span className="text-[10px] text-sao-text/50 block">SIMULATED MSE-2</span>
-                <span className="font-bold text-white font-orbitron">{activeSliderValue} / {config.maxMSE} M</span>
-              </div>
-              <div className="bg-sao-surface p-2 rounded-lg border border-sao-border/50 text-center">
-                <span className="text-[10px] text-sao-text/50 block">EFFECTIVE AVG MSE</span>
-                <span className="font-bold text-sao-peach font-orbitron">{sliderEffectiveMse} / {config.maxMSE} M</span>
-              </div>
-              <div className="bg-sao-surface p-2 rounded-lg border border-sao-border/50 text-center">
-                <span className="text-[10px] text-sao-text/50 block">CONSEQUENTIAL REQUIRED ESE</span>
-                <span className={`font-bold font-orbitron ${
-                  typeof sliderSafeLine.requiredESE === 'number' && sliderSafeLine.requiredESE > config.maxESE
-                    ? 'text-red-400'
-                    : 'text-sao-mint'
-                }`}>
-                  {sliderSafeLine.requiredESE} / {config.maxESE} M
-                </span>
+              {/* Actionable Guidance Insights */}
+              <div className="space-y-2">
+                {trajectory.insights.map((insight, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-start gap-2 bg-sao-bg/60 p-3 rounded-lg border-l-2 border-sao-mint text-xs text-sao-text/80 leading-relaxed"
+                  >
+                    <Lightbulb size={15} className="text-sao-mint shrink-0 mt-0.5" />
+                    <span>{insight}</span>
+                  </div>
+                ))}
               </div>
             </div>
-          </div>
+          ) : (
+            /* CASE 2: MSE-2 IS PENDING (Strategic Forecast Scenarios & Simulator) */
+            <div className="space-y-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-sao-border pb-3">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <Compass size={20} className="text-sao-mint" />
+                    <h3 className="text-xl font-bold font-orbitron text-white tracking-wide">
+                      MSE-2 & ESE DUAL-STAGE TARGET STRATEGY
+                    </h3>
+                  </div>
+                  <p className="text-xs text-sao-text/60 mt-0.5">
+                    Deterministic Academic Trajectory Forecaster • Balances In-Sem Exam Push vs Final Exam Pressure
+                  </p>
+                </div>
 
-          {/* Strategic Actionable Guidance Notes */}
-          <div className="space-y-2">
-            {trajectory.insights.map((insight, idx) => (
-              <div
-                key={idx}
-                className="flex items-start gap-2 bg-sao-bg/60 p-3 rounded-lg border-l-2 border-sao-mint text-xs text-sao-text/80 leading-relaxed"
-              >
-                <Lightbulb size={15} className="text-sao-mint shrink-0 mt-0.5" />
-                <span>{insight}</span>
+                {/* Observed Academic Foundation */}
+                <div className="flex items-center gap-3 bg-sao-bg/80 px-4 py-2 rounded-xl border border-sao-mint/40 text-xs">
+                  <Gauge size={16} className="text-sao-mint" />
+                  <div className="flex items-center gap-3">
+                    <div>
+                      <span className="text-[10px] text-sao-text/50 block">ATTENDANCE</span>
+                      <span className="font-bold text-white">{trajectory.demonstratedAptitude.attendanceRate}%</span>
+                    </div>
+                    <div className="border-l border-sao-border pl-3">
+                      <span className="text-[10px] text-sao-text/50 block">COURSEWORK</span>
+                      <span className="font-bold text-sao-mint">{trajectory.demonstratedAptitude.isaRate}%</span>
+                    </div>
+                    <div className="border-l border-sao-border pl-3">
+                      <span className="text-[10px] text-sao-text/50 block">MSE-1 BASE</span>
+                      <span className="font-bold text-sao-peach">
+                        {trajectory.demonstratedAptitude.mse1Score !== null
+                          ? `${trajectory.demonstratedAptitude.mse1Score} M`
+                          : 'Pending'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
-            ))}
-          </div>
+
+              {/* 3 Strategic Milestone Scenarios */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[
+                  {
+                    scenario: trajectory.scenarios.pace,
+                    color: 'border-sao-blue/50 hover:border-sao-blue',
+                    accent: 'text-sao-blue',
+                    subtitle: 'Based on observed coursework consistency and revision pace'
+                  },
+                  {
+                    scenario: trajectory.scenarios.push,
+                    color: 'border-sao-mint/60 hover:border-sao-mint bg-sao-mint/5',
+                    accent: 'text-sao-mint',
+                    subtitle: 'Recommended push to bring ESE requirement into safe comfort zone'
+                  },
+                  {
+                    scenario: trajectory.scenarios.floor,
+                    color: 'border-sao-peach/50 hover:border-sao-peach',
+                    accent: 'text-sao-peach',
+                    subtitle: 'Absolute minimum viable MSE-2 to keep this target alive on ESE'
+                  }
+                ].map(({ scenario, color, accent, subtitle }) => (
+                  <div
+                    key={scenario.type}
+                    className={`p-4 rounded-xl bg-sao-bg/70 border ${color} flex flex-col justify-between space-y-3 transition-all`}
+                  >
+                    <div>
+                      <div className="flex justify-between items-start mb-1">
+                        <span className={`text-xs font-bold font-orbitron uppercase ${accent}`}>
+                          {scenario.label}
+                        </span>
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${scenario.stress.color}`}>
+                          {scenario.stress.label}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-sao-text/50 leading-relaxed mb-3">
+                        {subtitle}
+                      </p>
+
+                      <div className="space-y-2 bg-sao-surface/60 p-3 rounded-lg border border-sao-border/40 text-xs">
+                        <div className="flex justify-between">
+                          <span className="text-sao-text/60">Target MSE-2:</span>
+                          <span className="font-bold text-white font-orbitron">
+                            {scenario.targetMse2} <span className="text-sao-text/40">/ {config.maxMSE} M</span>
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-sao-text/60">Effective Averaged MSE:</span>
+                          <span className="font-bold text-sao-peach font-orbitron">
+                            {scenario.effectiveMse} <span className="text-sao-text/40">/ {config.maxMSE} M</span>
+                          </span>
+                        </div>
+                        <div className="flex justify-between pt-1 border-t border-sao-border/40">
+                          <span className="text-sao-text/70">Required ESE Finals:</span>
+                          <span className={`font-bold font-orbitron ${
+                            typeof scenario.requiredESE === 'number' && scenario.requiredESE > config.maxESE
+                              ? 'text-red-400'
+                              : 'text-sao-mint'
+                          }`}>
+                            {scenario.requiredESE} <span className="text-sao-text/40">/ {config.maxESE} M</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={() => applyScenarioTarget(scenario.targetMse2)}
+                      className={`w-full py-1.5 rounded-lg border text-xs font-bold font-orbitron transition-all flex items-center justify-center gap-1.5 ${
+                        marks.mse2 === scenario.targetMse2
+                          ? 'bg-sao-mint text-sao-bg border-sao-mint'
+                          : 'bg-sao-surface border-sao-border text-sao-text/70 hover:text-white hover:border-sao-blue'
+                      }`}
+                    >
+                      <CheckCircle2 size={13} />
+                      <span>{marks.mse2 === scenario.targetMse2 ? 'ACTIVE TARGET' : 'APPLY AS TARGET'}</span>
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              {/* Interactive Dual-Stage What-If Slider Simulator */}
+              <div className="p-4 rounded-xl bg-sao-bg/80 border border-sao-border space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <TrendingUp size={16} className="text-sao-blue" />
+                    <span className="text-xs font-bold text-white">INTERACTIVE MSE-2 WHAT-IF SIMULATOR</span>
+                  </div>
+                  <span className="text-xs text-sao-blue font-bold font-orbitron">
+                    Simulated MSE-2: {activeSliderValue} / {config.maxMSE} M
+                  </span>
+                </div>
+
+                <input
+                  type="range"
+                  min="0"
+                  max={config.maxMSE}
+                  step="0.5"
+                  value={activeSliderValue}
+                  onChange={(e) => {
+                    const val = Number(e.target.value);
+                    setInteractiveMse2(val);
+                    store.updateSubjectMarks(selectedSubId, {
+                      ...marks,
+                      mse2: val
+                    });
+                  }}
+                  className="w-full accent-sao-blue cursor-pointer h-1.5 bg-sao-surface rounded-lg"
+                />
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-1">
+                  <div className="bg-sao-surface p-2 rounded-lg border border-sao-border/50 text-center">
+                    <span className="text-[10px] text-sao-text/50 block">SIMULATED MSE-2</span>
+                    <span className="font-bold text-white font-orbitron">{activeSliderValue} / {config.maxMSE} M</span>
+                  </div>
+                  <div className="bg-sao-surface p-2 rounded-lg border border-sao-border/50 text-center">
+                    <span className="text-[10px] text-sao-text/50 block">EFFECTIVE AVG MSE</span>
+                    <span className="font-bold text-sao-peach font-orbitron">{sliderEffectiveMse} / {config.maxMSE} M</span>
+                  </div>
+                  <div className="bg-sao-surface p-2 rounded-lg border border-sao-border/50 text-center">
+                    <span className="text-[10px] text-sao-text/50 block">CONSEQUENTIAL REQUIRED ESE</span>
+                    <span className={`font-bold font-orbitron ${
+                      typeof sliderSafeLine.requiredESE === 'number' && sliderSafeLine.requiredESE > config.maxESE
+                        ? 'text-red-400'
+                        : 'text-sao-mint'
+                    }`}>
+                      {sliderSafeLine.requiredESE} / {config.maxESE} M
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Strategic Actionable Guidance Notes */}
+              <div className="space-y-2">
+                {trajectory.insights.map((insight, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-start gap-2 bg-sao-bg/60 p-3 rounded-lg border-l-2 border-sao-mint text-xs text-sao-text/80 leading-relaxed"
+                  >
+                    <Lightbulb size={15} className="text-sao-mint shrink-0 mt-0.5" />
+                    <span>{insight}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>
