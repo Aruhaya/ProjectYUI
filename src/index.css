@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,15 +6,32 @@
 
 body {
   @apply bg-sao-bg text-sao-text font-orbitron overflow-x-hidden;
-  background-image: radial-gradient(circle at top left, #1e293b 0%, #0f172a 100%);
+  background-color: #0b1120;
+  background-image: radial-gradient(circle at top left, #152238 0%, #090e17 100%);
   min-height: 100vh;
 }
 
-/* Elegant SAO Glass Panel */
+/* Crisp SAO HUD Cyber Panel (Solid dark surface, sci-fi borders, NO glassmorphism / blur) */
 .sao-panel {
-  @apply bg-sao-surface/80 border border-sao-border backdrop-blur-md rounded-2xl shadow-lg transition-all duration-300;
+  @apply bg-sao-surface border border-sao-border rounded-xl shadow-md transition-all duration-300;
 }
 
 .sao-panel:hover {
-  @apply border-sao-blue/50 shadow-[0_0_15px_rgba(147,197,253,0.1)];
+  @apply border-sao-blue/60 shadow-[0_0_12px_rgba(147,197,253,0.15)];
+}
+
+/* Custom SAO Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #93c5fd;
 }

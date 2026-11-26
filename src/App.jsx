@@ -30,9 +30,9 @@ export default function App() {
       </div>
 
       {/* SAO TOAST NOTIFICATIONS */}
-      <div className="fixed top-20 right-4 z-50 space-y-2">
+      <div className="fixed top-20 right-4 z-50 space-y-2 pointer-events-none">
         {store.toasts.map(t => (
-          <div key={t.id} className="bg-sao-surface/90 border border-sao-blue text-sao-blue px-4 py-2 rounded shadow-[0_0_15px_rgba(147,197,253,0.2)] font-mono text-sm animate-fade-in backdrop-blur-md">
+          <div key={t.id} className="bg-sao-surface border border-sao-blue text-sao-blue px-4 py-2 rounded shadow-[0_0_15px_rgba(147,197,253,0.3)] font-mono text-sm animate-fade-in pointer-events-auto">
             [SYS] {t.msg}
           </div>
         ))}
