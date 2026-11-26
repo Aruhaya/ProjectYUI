@@ -408,7 +408,7 @@ export default function LiveHUD({ store }) {
         </div>
 
         {/* Matrix Grid of Theory Subject Nodes (Labs excluded from target scores) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3 gap-4">
           {store.subjects.filter(s => s.type !== 'LAB').map((sub) => {
             const maxISA = sub.config?.maxISA ?? sub.maxISA ?? 15;
             const maxMSE = sub.config?.maxMSE ?? sub.maxMSE ?? 20;
@@ -434,7 +434,7 @@ export default function LiveHUD({ store }) {
             return (
               <div
                 key={sub.id}
-                className={`p-4 rounded-xl bg-sao-bg/70 border ${sub.border} flex flex-col justify-between space-y-3 transition-all hover:border-sao-blue/80 min-w-0 overflow-hidden`}
+                className={`p-4 rounded-xl bg-sao-bg/70 border ${sub.border} flex flex-col justify-between space-y-3 transition-all hover:border-sao-blue/80 min-w-0 relative`}
               >
                 <div className="min-w-0">
                   {/* Top Row: Code, Component Type & Target Pill Dropdown */}

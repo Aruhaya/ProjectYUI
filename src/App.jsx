@@ -172,7 +172,7 @@ export default function App() {
       {/* =========================================================================
           TOP UNIVERSE / SKIN MATRIX SELECTOR (ALWAYS ACCESSIBLE ACROSS ALL SCREENS)
           ========================================================================= */}
-      <header className="sticky top-0 z-50 mb-5 sm:mb-6 w-full max-w-6xl mx-auto backdrop-blur-none">
+      <header className={`sticky top-0 z-50 mb-5 sm:mb-6 w-full ${theme === 'cyberpunk' ? 'max-w-7xl' : 'max-w-6xl'} mx-auto backdrop-blur-none`}>
         <div className="sao-panel p-2 sm:p-3 flex flex-wrap justify-between items-center gap-2.5 sm:gap-3">
           
           <div className="flex items-center gap-2 min-w-0">
@@ -298,7 +298,7 @@ export default function App() {
                     initial={{ opacity: 0, y: -6, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -6, scale: 0.96 }}
-                    className="absolute left-0 mt-2 w-72 rounded-xl bg-sao-surface border border-sao-blue p-2 shadow-2xl z-40 space-y-1"
+                    className="absolute left-0 mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-xl bg-sao-surface border border-sao-blue p-2 shadow-2xl z-50 space-y-1"
                   >
                     <div className="text-[10px] font-mono text-white/40 px-3 py-1 border-b border-sao-border">
                       CRYSTAL NAVIGATION PROTOCOLS
@@ -349,7 +349,7 @@ export default function App() {
           THEME 2: CYBERPUNK 2077 (NETRUNNER CYBERDECK OS)
           ========================================================================= */}
       {theme === 'cyberpunk' && (
-        <section className="max-w-6xl mx-auto mb-6 space-y-3 font-['Chakra_Petch']">
+        <section className="max-w-7xl mx-auto mb-6 space-y-3 font-['Chakra_Petch']">
           {/* Cyberdeck Netrunner HUD Header */}
           <div className="sao-panel p-4 border border-[#fcee0a] relative bg-[#090b10]">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-[#fcee0a]/30 pb-3">
@@ -396,7 +396,7 @@ export default function App() {
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      className="absolute left-0 mt-2 w-80 bg-[#0c0e14] border-2 border-[#fcee0a] p-2 shadow-2xl z-40 space-y-1.5"
+                      className="absolute left-0 mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] bg-[#0c0e14] border-2 border-[#fcee0a] p-2 shadow-2xl z-50 space-y-1.5"
                     >
                       <div className="text-[10px] font-mono text-[#fcee0a]/70 px-2 py-0.5 border-b border-[#fcee0a]/30 uppercase tracking-widest">
                         // AVAILABLE SUBROUTINES:
@@ -497,7 +497,7 @@ export default function App() {
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      className="absolute left-0 mt-2 w-80 bg-black border-2 border-[#e60012] p-2 shadow-[6px_6px_0px_#ffffff] z-40 space-y-1.5"
+                      className="absolute left-0 mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] bg-black border-2 border-[#e60012] p-2 shadow-[6px_6px_0px_#ffffff] z-50 space-y-1.5"
                     >
                       <div className="text-xs font-['Bebas_Neue'] text-[#ffdd00] px-2 py-0.5 border-b border-[#e60012] tracking-widest">
                         ★ METAVERSE INFILTRATION ROUTES:
@@ -623,7 +623,7 @@ export default function App() {
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      className="absolute left-0 mt-2 w-72 bg-white border-2 border-[#1d4ed8] p-2 shadow-xl z-40 space-y-1 rounded-lg"
+                      className="absolute left-0 mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] bg-white border-2 border-[#1d4ed8] p-2 shadow-xl z-50 space-y-1 rounded-lg"
                     >
                       <div className="text-[10px] font-mono text-[#475569] px-2 py-0.5 border-b border-[#cbd5e1] uppercase tracking-widest">
                         // CHALDEAS OBSERVATION SECTORS:
@@ -749,7 +749,7 @@ export default function App() {
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      className="absolute left-0 mt-2 w-72 bg-[#ece3d4] border-2 border-[#15803d] p-2 shadow-xl z-40 space-y-1 rounded"
+                      className="absolute left-0 mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] bg-[#ece3d4] border-2 border-[#15803d] p-2 shadow-xl z-50 space-y-1 rounded"
                     >
                       <div className="text-[10px] font-mono text-[#574332] px-2 py-0.5 border-b border-[#b8a892] uppercase tracking-widest">
                         ✦ VALLEY AIRWAY LOG ENTRIES:
@@ -801,7 +801,7 @@ export default function App() {
       {/* =========================================================================
           MAIN CONTENT AREA (LAYOUT SPLIT FOR CYBERPUNK VS CENTERED FOR OTHER SKINS)
           ========================================================================= */}
-      <div className="max-w-6xl mx-auto z-10 relative">
+      <div className={`${theme === 'cyberpunk' ? 'max-w-7xl' : 'max-w-6xl'} mx-auto z-10 relative`}>
         {theme === 'cyberpunk' ? (
           /* CYBERPUNK 2077 DUAL-COLUMN SPLIT GRID (STACKS ON MOBILE/TABLET, SIDE-BY-SIDE ON DESKTOP) */
           <div className="flex flex-col lg:flex-row gap-4 sm:gap-6">

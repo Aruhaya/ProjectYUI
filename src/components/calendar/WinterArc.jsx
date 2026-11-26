@@ -53,12 +53,20 @@ export default function WinterArc({ store }) {
       const raw = localStorage.getItem('yui_winter_arc_modules');
       if (raw) {
         const parsed = JSON.parse(raw);
+        // Deep merge per module to recover missing/corrupted fields from older buggy sessions
+        const mergedData = {};
+        for (const modId of Object.keys(DEFAULT_SELF_IMPROVEMENT_STATE.data)) {
+          mergedData[modId] = {
+            ...DEFAULT_SELF_IMPROVEMENT_STATE.data[modId],
+            ...(parsed.data?.[modId] || {})
+          };
+        }
         return {
           activeModuleIds: Array.isArray(parsed.activeModuleIds) && parsed.activeModuleIds.length > 0 
             ? parsed.activeModuleIds.slice(0, 3) 
             : DEFAULT_SELF_IMPROVEMENT_STATE.activeModuleIds,
           configs: { ...DEFAULT_SELF_IMPROVEMENT_STATE.configs, ...(parsed.configs || {}) },
-          data: { ...DEFAULT_SELF_IMPROVEMENT_STATE.data, ...(parsed.data || {}) }
+          data: mergedData
         };
       }
     } catch {
@@ -83,11 +91,15 @@ export default function WinterArc({ store }) {
     }
   }, [arcState]);
 
-  // Quick state update helper
+  // Robust state update helper: ALWAYS spreads current module data to prevent wiping sibling fields
   const updateModuleData = (moduleId, dataUpdater) => {
     setArcState(prev => {
-      const currentModData = prev.data[moduleId] || {};
-      const nextModData = typeof dataUpdater === 'function' ? dataUpdater(currentModData) : { ...currentModData, ...dataUpdater };
+      const currentModData = prev.data?.[moduleId] || {};
+      const updatedFields = typeof dataUpdater === 'function' ? dataUpdater(currentModData) : dataUpdater;
+      const nextModData = {
+        ...currentModData,
+        ...updatedFields
+      };
       return {
         ...prev,
         data: {
@@ -324,7 +336,7 @@ export default function WinterArc({ store }) {
       </div>
 
       {/* THE 3 ACTIVE CATEGORY CARDS */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3 gap-5 sm:gap-6">
         {activeModules.map((cat, slotIdx) => {
           const Icon = ICON_MAP[cat.icon] || Flame;
           const config = arcState.configs[cat.id] || {};
@@ -333,7 +345,7 @@ export default function WinterArc({ store }) {
           return (
             <div
               key={cat.id}
-              className={`sao-panel p-4 sm:p-5 border-t-4 flex flex-col justify-between space-y-4 min-w-0 overflow-hidden relative transition-all`}
+              className="sao-panel p-4 sm:p-5 border-t-4 flex flex-col justify-between space-y-4 min-w-0 relative transition-all"
               style={{ borderTopColor: cat.accent }}
             >
               {/* Card Header with Slot Indicator & Config Toggle */}
@@ -404,9 +416,13 @@ export default function WinterArc({ store }) {
 
                 {/* 1. LANGUAGE MODULE */}
                 {cat.id === 'language' && (() => {
-                  const langData = arcState.data.language || {};
+                  const langData = arcState.data?.language || {};
                   const currentLangObj = LANGUAGES_DATA.find(l => l.id === langData.activeLang) || LANGUAGES_DATA[0];
-                  const currentCard = currentLangObj.cards[langData.cardIndex % currentLangObj.cards.length];
+                  const totalCards = currentLangObj?.cards?.length || 1;
+                  const safeCardIndex = (typeof langData.cardIndex === 'number' && !isNaN(langData.cardIndex))
+                    ? Math.abs(langData.cardIndex) % totalCards
+                    : 0;
+                  const currentCard = currentLangObj?.cards?.[safeCardIndex] || currentLangObj?.cards?.[0] || { front: 'Ready', back: 'Ready', note: '' };
 
                   return (
                     <div className="space-y-3 mt-3 text-xs">
@@ -417,7 +433,7 @@ export default function WinterArc({ store }) {
                           <select
                             value={currentLangObj.id}
                             onChange={(e) => updateModuleData('language', { activeLang: e.target.value, cardIndex: 0, showBack: false })}
-                            className="bg-sao-bg border border-sao-border rounded px-2 py-0.5 text-xs text-sao-blue font-bold cursor-pointer"
+                            className="bg-sao-bg border border-sao-border rounded px-2 py-0.5 text-xs text-sao-blue font-bold cursor-pointer max-w-[160px] truncate"
                           >
                             {LANGUAGES_DATA.map(l => (
                               <option key={l.id} value={l.id}>{l.flag} {l.name} ({l.level})</option>
@@ -430,7 +446,7 @@ export default function WinterArc({ store }) {
                       {config.flashcardDrill !== false && (
                         <div className="bg-sao-bg p-3 rounded-lg border border-sao-border text-center space-y-2">
                           <div className="flex justify-between text-[10px] text-sao-text/40">
-                            <span>CARD {langData.cardIndex + 1} OF {currentLangObj.cards.length}</span>
+                            <span>CARD {safeCardIndex + 1} OF {totalCards}</span>
                             <span>{currentLangObj.level}</span>
                           </div>
                           
@@ -449,7 +465,7 @@ export default function WinterArc({ store }) {
                           <div className="flex justify-between gap-2 pt-1">
                             <button
                               onClick={() => updateModuleData('language', prev => ({
-                                cardIndex: prev.cardIndex > 0 ? prev.cardIndex - 1 : currentLangObj.cards.length - 1,
+                                cardIndex: ((prev.cardIndex ?? 0) > 0 ? (prev.cardIndex ?? 0) - 1 : totalCards - 1) % totalCards,
                                 showBack: false
                               }))}
                               className="px-2.5 py-1 bg-sao-surface rounded border border-sao-border text-[10px] text-sao-text/70 hover:text-white flex items-center gap-1"
@@ -464,7 +480,7 @@ export default function WinterArc({ store }) {
                             </button>
                             <button
                               onClick={() => updateModuleData('language', prev => ({
-                                cardIndex: (prev.cardIndex + 1) % currentLangObj.cards.length,
+                                cardIndex: ((prev.cardIndex ?? 0) + 1) % totalCards,
                                 showBack: false
                               }))}
                               className="px-2.5 py-1 bg-sao-surface rounded border border-sao-border text-[10px] text-sao-text/70 hover:text-white flex items-center gap-1"
@@ -538,10 +554,15 @@ export default function WinterArc({ store }) {
 
                 {/* 2. WORKOUT MODULE */}
                 {cat.id === 'workout' && (() => {
-                  const woData = arcState.data.workout || {};
+                  const woData = arcState.data?.workout || {};
                   const currentEx = woData.activeExercise || 'Pull-ups';
-                  const exInfo = woData.exercisesData?.[currentEx] || { reps: 8, sets: 4, weight: 14, pr: 16 };
+                  const defaultExData = { reps: 8, sets: 4, weight: 14, pr: 16 };
+                  const exInfo = woData.exercisesData?.[currentEx] || defaultExData;
                   const totalVolume = (exInfo.sets || 4) * (exInfo.reps || 8) * (exInfo.weight || 1);
+                  const exercisesKeys = Object.keys(woData.exercisesData || {});
+                  const availableExercises = exercisesKeys.length > 0 
+                    ? exercisesKeys 
+                    : ['Pull-ups', 'Dumbbell Curls', 'Push-ups', 'Barbell Squats', 'Bench Press'];
 
                   return (
                     <div className="space-y-3 mt-3 text-xs">
@@ -552,9 +573,9 @@ export default function WinterArc({ store }) {
                           <select
                             value={currentEx}
                             onChange={(e) => updateModuleData('workout', { activeExercise: e.target.value })}
-                            className="bg-sao-bg border border-sao-border rounded px-2 py-0.5 text-xs text-sao-peach font-bold cursor-pointer"
+                            className="bg-sao-bg border border-sao-border rounded px-2 py-0.5 text-xs text-sao-peach font-bold cursor-pointer max-w-[150px] truncate"
                           >
-                            {Object.keys(woData.exercisesData || {}).map(k => (
+                            {availableExercises.map(k => (
                               <option key={k} value={k}>{k}</option>
                             ))}
                           </select>
@@ -805,8 +826,11 @@ export default function WinterArc({ store }) {
 
                 {/* 4. ART MODULE */}
                 {cat.id === 'art' && (() => {
-                  const artData = arcState.data.art || {};
-                  const currentPrompt = ART_PROMPTS[artData.currentPromptIdx % ART_PROMPTS.length];
+                  const artData = arcState.data?.art || {};
+                  const safePromptIdx = (typeof artData.currentPromptIdx === 'number' && !isNaN(artData.currentPromptIdx))
+                    ? Math.abs(artData.currentPromptIdx) % ART_PROMPTS.length
+                    : 0;
+                  const currentPrompt = ART_PROMPTS[safePromptIdx] || ART_PROMPTS[0];
 
                   return (
                     <div className="space-y-3 mt-3 text-xs">
@@ -816,7 +840,7 @@ export default function WinterArc({ store }) {
                           <div className="flex justify-between text-[10px] text-pink-400 font-bold">
                             <span>CREATIVE PROMPT:</span>
                             <button
-                              onClick={() => updateModuleData('art', prev => ({ currentPromptIdx: (prev.currentPromptIdx + 1) % ART_PROMPTS.length }))}
+                              onClick={() => updateModuleData('art', prev => ({ currentPromptIdx: ((prev.currentPromptIdx ?? 0) + 1) % ART_PROMPTS.length }))}
                               className="hover:underline text-[9px]"
                             >
                               [Reroll]
@@ -911,8 +935,11 @@ export default function WinterArc({ store }) {
 
                 {/* 5. MUSIC MODULE */}
                 {cat.id === 'music' && (() => {
-                  const musicData = arcState.data.music || {};
-                  const activeScale = MUSIC_SCALES[musicData.scaleIdx % MUSIC_SCALES.length];
+                  const musicData = arcState.data?.music || {};
+                  const safeScaleIdx = (typeof musicData.scaleIdx === 'number' && !isNaN(musicData.scaleIdx))
+                    ? Math.abs(musicData.scaleIdx) % MUSIC_SCALES.length
+                    : 0;
+                  const activeScale = MUSIC_SCALES[safeScaleIdx] || MUSIC_SCALES[0];
 
                   return (
                     <div className="space-y-3 mt-3 text-xs">
@@ -956,7 +983,7 @@ export default function WinterArc({ store }) {
                           <select
                             value={musicData.instrument || 'Guitar'}
                             onChange={(e) => updateModuleData('music', { instrument: e.target.value })}
-                            className="bg-sao-bg border border-sao-border rounded px-2 py-0.5 text-xs text-purple-400 font-bold cursor-pointer"
+                            className="bg-sao-bg border border-sao-border rounded px-2 py-0.5 text-xs text-purple-400 font-bold cursor-pointer max-w-[140px] truncate"
                           >
                             {['Guitar', 'Piano', 'Bass', 'Synth / DAW', 'Drums'].map(inst => (
                               <option key={inst} value={inst}>{inst}</option>
@@ -971,7 +998,7 @@ export default function WinterArc({ store }) {
                           <div className="flex justify-between">
                             <strong className="text-purple-400 text-[10px]">{activeScale.name}</strong>
                             <button
-                              onClick={() => updateModuleData('music', prev => ({ scaleIdx: (prev.scaleIdx + 1) % MUSIC_SCALES.length }))}
+                              onClick={() => updateModuleData('music', prev => ({ scaleIdx: ((prev.scaleIdx ?? 0) + 1) % MUSIC_SCALES.length }))}
                               className="text-[9px] hover:underline text-sao-text/60"
                             >
                               [Next Scale]
@@ -1292,8 +1319,11 @@ export default function WinterArc({ store }) {
 
                 {/* 9. MINDSET MODULE */}
                 {cat.id === 'mindset' && (() => {
-                  const mData = arcState.data.mindset || {};
-                  const stoicQuote = STOIC_QUOTES[mData.quoteIdx % STOIC_QUOTES.length];
+                  const mData = arcState.data?.mindset || {};
+                  const safeQuoteIdx = (typeof mData.quoteIdx === 'number' && !isNaN(mData.quoteIdx))
+                    ? Math.abs(mData.quoteIdx) % STOIC_QUOTES.length
+                    : 0;
+                  const stoicQuote = STOIC_QUOTES[safeQuoteIdx] || STOIC_QUOTES[0];
 
                   return (
                     <div className="space-y-3 mt-3 text-xs">
@@ -1303,7 +1333,7 @@ export default function WinterArc({ store }) {
                           <div className="flex justify-between">
                             <span className="text-[10px] text-indigo-400 font-bold">{stoicQuote.principle}</span>
                             <button
-                              onClick={() => updateModuleData('mindset', prev => ({ quoteIdx: (prev.quoteIdx + 1) % STOIC_QUOTES.length }))}
+                              onClick={() => updateModuleData('mindset', prev => ({ quoteIdx: ((prev.quoteIdx ?? 0) + 1) % STOIC_QUOTES.length }))}
                               className="text-[9px] hover:underline text-sao-text/60"
                             >
                               [Next]
