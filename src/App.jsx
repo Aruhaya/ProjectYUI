@@ -19,7 +19,9 @@ import {
   Calendar, 
   Flame,
   Activity,
-  Layers
+  Layers,
+  BookOpen,
+  Compass
 } from 'lucide-react';
 
 const SKINS = [
@@ -31,27 +33,52 @@ const SKINS = [
     color: '#93c5fd',
     accentBorder: 'border-blue-400/50',
     icon: Shield,
-    desc: 'VRMMO Floating Crystal Terminal'
+    isLight: false,
+    desc: 'VRMMO Floating Crystal Terminal (Dark)'
   },
   {
     id: 'cyberpunk',
-    name: 'CYBERPUNK // 2077',
+    name: 'CYBER // 2077',
     short: 'CYBER',
     font: 'Chakra Petch',
     color: '#fcee0a',
     accentBorder: 'border-yellow-400/70',
     icon: Cpu,
-    desc: 'Netrunner Cyberdeck Split Terminal'
+    isLight: false,
+    desc: 'Netrunner Cyberdeck Split Terminal (Dark)'
   },
   {
     id: 'persona',
-    name: 'PERSONA 5 // METAVERSE',
+    name: 'PERSONA 5',
     short: 'P5',
     font: 'Bebas Neue',
     color: '#e60012',
     accentBorder: 'border-red-600/70',
     icon: Flame,
-    desc: 'Phantom Thieves Slanted Comic UI'
+    isLight: false,
+    desc: 'Phantom Thieves Slanted Comic UI (Dark)'
+  },
+  {
+    id: 'nier',
+    name: 'NIER // YORHA ☼',
+    short: 'NIER ☼',
+    font: 'Space Mono',
+    color: '#78644b',
+    accentBorder: 'border-[#78644b]/70',
+    icon: BookOpen,
+    isLight: true,
+    desc: 'Pod 042 Warm Ivory Command Archive (Soft Light)'
+  },
+  {
+    id: 'zonai',
+    name: 'ZELDA // PURAH ☼',
+    short: 'ZONAI ☼',
+    font: 'Orbitron',
+    color: '#007a82',
+    accentBorder: 'border-[#007a82]/70',
+    icon: Compass,
+    isLight: true,
+    desc: 'Ancient Warm Parchment Sheikah Slate (Soft Light)'
   }
 ];
 
@@ -62,6 +89,8 @@ const NAV_TABS = [
     saoLabel: '⚔️ [01] MAIN HUD (Overview & Safe-Line)',
     cyberLabel: '[RAM 2] DAEMON_OVERVIEW.exe',
     personaLabel: '★ [MISSION 01] PALACE OVERVIEW',
+    nierLabel: '[RECORD 01] FIELD STATUS MATRIX',
+    zonaiLabel: '✦ [RUNE 01] HUD & COMPASS MATRIX',
     icon: Terminal
   },
   { 
@@ -70,6 +99,8 @@ const NAV_TABS = [
     saoLabel: '🛡️ [02] ATTENDANCE CRYSTAL (Safe to Skip)',
     cyberLabel: '[RAM 4] ICE_BREACH_ATTENDANCE.sh',
     personaLabel: '★ [MISSION 02] ATTENDANCE TRIAL',
+    nierLabel: '[RECORD 02] ATTENDANCE RATIOS & LABS',
+    zonaiLabel: '✦ [RUNE 02] ATTENDANCE SHRINE TRIAL',
     icon: Target
   },
   { 
@@ -78,6 +109,8 @@ const NAV_TABS = [
     saoLabel: '🎯 [03] BREACH PROTOCOL (MSE-2 & SGPA)',
     cyberLabel: '[RAM 6] NEURAL_SGPA_PREDICTOR.bin',
     personaLabel: '★ [MISSION 03] ALL-OUT ATTACK SGPA',
+    nierLabel: '[RECORD 03] SGPA BREACH SIMULATION',
+    zonaiLabel: '✦ [RUNE 03] SGPA SAFE-LINE ALCHEMY',
     icon: Crosshair
   },
   { 
@@ -86,6 +119,8 @@ const NAV_TABS = [
     saoLabel: '❄️ [04] WINTER ARC (Training Grounds)',
     cyberLabel: '[RAM 2] WINTER_ARC_SUITE.bat',
     personaLabel: '★ [MISSION 04] VELVET ROOM ARC',
+    nierLabel: '[RECORD 04] WINTER ARC COMBAT RECS',
+    zonaiLabel: '✦ [RUNE 04] WINTER ARC SHRINE QUEST',
     icon: Calendar
   }
 ];
@@ -497,6 +532,258 @@ export default function App() {
                     }`}
                   >
                     ★ {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* =========================================================================
+          THEME 4: NIER // YORHA (POD 042 COMMAND ARCHIVE - WARM IVORY LIGHT THEME)
+          ========================================================================= */}
+      {theme === 'nier' && (
+        <section className="max-w-6xl mx-auto mb-6 space-y-3 font-['Space_Mono']">
+          <div className="sao-panel p-4 border-2 border-[#78644b] bg-[#d8d4c9] text-[#242422] relative shadow-[0_2px_12px_rgba(120,100,75,0.15)]">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-[#78644b]/30 pb-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded bg-[#78644b]/15 border border-[#78644b] flex items-center justify-center text-[#78644b]">
+                  <BookOpen size={20} />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-bold text-[#78644b] tracking-wider uppercase">[POD 042 // TACTICAL ARCHIVE]</span>
+                    <span className="text-[10px] bg-[#3b6348]/15 text-[#286b40] px-1.5 py-0.2 rounded font-bold">STABLE</span>
+                  </div>
+                  <h1 className="text-lg font-bold text-[#242422] tracking-wide uppercase">
+                    YoRHa FIELD COMMAND: EXCS DATA MATRIX
+                  </h1>
+                  <p className="text-[10px] text-[#242422]/60">RECORD NO. 11945 // BUNKER SYNC: OPTIMAL</p>
+                </div>
+              </div>
+
+              {/* YoRHa HP & MP Meters */}
+              <div className="w-full md:w-60 space-y-1.5 text-xs font-mono">
+                <div>
+                  <div className="flex justify-between text-[11px] mb-0.5">
+                    <span className="text-[#286b40] font-bold flex items-center gap-1">
+                      <Activity size={11} /> ATTENDANCE (HP)
+                    </span>
+                    <span className="font-bold text-[#242422]">{masterHP.toFixed(1)}%</span>
+                  </div>
+                  <div className="w-full h-2 bg-[#cfcbbf] rounded overflow-hidden border border-[#9c9586]">
+                    <div 
+                      className="h-full bg-[#3b6348] transition-all duration-500"
+                      style={{ width: `${Math.min(masterHP, 100)}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-[11px] mb-0.5">
+                    <span className="text-[#325a7d] font-bold flex items-center gap-1">
+                      <Sparkles size={11} /> TARGET SGPA (MP)
+                    </span>
+                    <span className="font-bold text-[#242422]">{masterMP.toFixed(2)} / 10.0</span>
+                  </div>
+                  <div className="w-full h-2 bg-[#cfcbbf] rounded overflow-hidden border border-[#9c9586]">
+                    <div 
+                      className="h-full bg-[#325a7d] transition-all duration-500"
+                      style={{ width: `${Math.min((masterMP / 10) * 100, 100)}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* YoRHa Archive Dropdown & Military Tabs */}
+            <div className="pt-3 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
+              <div className="relative">
+                <button
+                  onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                  className="w-full sm:w-auto flex items-center justify-between gap-3 px-4 py-2 bg-[#cfcbbf] border-2 border-[#78644b] text-[#242422] font-mono text-xs shadow-sm hover:bg-[#78644b] hover:text-[#e4e1d8] transition-all"
+                >
+                  <span className="flex items-center gap-2 font-bold">
+                    <BookOpen size={13} />
+                    <span>POD 042 ARCHIVE:</span> {activeTabObj.label}
+                  </span>
+                  <ChevronDown size={14} className={`transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                </button>
+
+                <AnimatePresence>
+                  {isDropdownOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      className="absolute left-0 mt-2 w-72 bg-[#d8d4c9] border-2 border-[#78644b] p-2 shadow-xl z-40 space-y-1"
+                    >
+                      <div className="text-[10px] font-mono text-[#242422]/60 px-2 py-0.5 border-b border-[#78644b]/30 uppercase tracking-widest">
+                        // YORHA CLASSIFIED SECTORS:
+                      </div>
+                      {NAV_TABS.map((tab) => (
+                        <button
+                          key={tab.id}
+                          onClick={() => {
+                            setActiveTab(tab.id);
+                            setIsDropdownOpen(false);
+                            store.addToast(`YORHA ARCHIVE: ${tab.label.toUpperCase()}`);
+                          }}
+                          className={`w-full text-left px-3 py-1.5 text-xs font-mono transition-all flex items-center justify-between ${
+                            activeTab === tab.id
+                              ? 'bg-[#78644b] text-[#e4e1d8] font-bold'
+                              : 'text-[#242422]/80 hover:bg-[#78644b]/15 hover:text-[#242422]'
+                          }`}
+                        >
+                          <span>{tab.nierLabel}</span>
+                          <span className="text-[10px] opacity-70">[OPEN]</span>
+                        </button>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Quick NieR Tabs */}
+              <div className="flex flex-wrap gap-1.5">
+                {NAV_TABS.map((t) => (
+                  <button
+                    key={t.id}
+                    onClick={() => setActiveTab(t.id)}
+                    className={`px-3 py-1 text-xs font-mono transition-all border ${
+                      activeTab === t.id
+                        ? 'bg-[#78644b] text-[#e4e1d8] border-[#78644b] font-bold shadow-sm'
+                        : 'bg-[#cfcbbf] text-[#242422]/70 hover:text-[#242422] border-[#9c9586]'
+                    }`}
+                  >
+                    [{t.label.toUpperCase()}]
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* =========================================================================
+          THEME 5: ZELDA // PURAH PAD (ANCIENT WARM PARCHMENT & ZONAI LIGHT THEME)
+          ========================================================================= */}
+      {theme === 'zonai' && (
+        <section className="max-w-6xl mx-auto mb-6 space-y-3 font-['Share_Tech_Mono']">
+          <div className="sao-panel p-4 border-2 border-[#007a82] bg-[#dfd8c7] text-[#1c2128] relative shadow-[0_2px_12px_rgba(0,122,130,0.15)] rounded-lg">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-[#007a82]/30 pb-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#007a82]/15 border-2 border-[#007a82] flex items-center justify-center text-[#007a82]">
+                  <Compass size={20} />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-bold text-[#007a82] tracking-wider uppercase">✦ PURAH PAD OS v2.4 // HYRULE SURVEY</span>
+                    <span className="text-[10px] bg-[#007a82]/15 text-[#007a82] px-1.5 py-0.2 rounded font-bold">5 CELLS</span>
+                  </div>
+                  <h1 className="text-lg font-bold text-[#1c2128] tracking-wide uppercase font-['Orbitron']">
+                    ZONAI ANCIENT ARCHIVE: EXCS
+                  </h1>
+                  <p className="text-[10px] text-[#1c2128]/60">KAMOTHE RESEARCH SHRINE // BATTERY FULL</p>
+                </div>
+              </div>
+
+              {/* Zonai Meters */}
+              <div className="w-full md:w-60 space-y-1.5 text-xs font-mono">
+                <div>
+                  <div className="flex justify-between text-[11px] mb-0.5">
+                    <span className="text-[#236940] font-bold flex items-center gap-1">
+                      <Activity size={11} /> ATTENDANCE HEALTH
+                    </span>
+                    <span className="font-bold text-[#1c2128]">{masterHP.toFixed(1)}%</span>
+                  </div>
+                  <div className="w-full h-2 bg-[#d2cab7] rounded-full overflow-hidden border border-[#a89d84]">
+                    <div 
+                      className="h-full bg-gradient-to-r from-[#236940] to-[#3a9660] transition-all duration-500 rounded-full"
+                      style={{ width: `${Math.min(masterHP, 100)}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-[11px] mb-0.5">
+                    <span className="text-[#007a82] font-bold flex items-center gap-1">
+                      <Sparkles size={11} /> SGPA MAGIC POWER
+                    </span>
+                    <span className="font-bold text-[#1c2128]">{masterMP.toFixed(2)} / 10.0</span>
+                  </div>
+                  <div className="w-full h-2 bg-[#d2cab7] rounded-full overflow-hidden border border-[#a89d84]">
+                    <div 
+                      className="h-full bg-gradient-to-r from-[#007a82] to-[#28a7b0] transition-all duration-500 rounded-full"
+                      style={{ width: `${Math.min((masterMP / 10) * 100, 100)}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Dropdown & Rune Pills */}
+            <div className="pt-3 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
+              <div className="relative">
+                <button
+                  onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                  className="w-full sm:w-auto flex items-center justify-between gap-3 px-4 py-2 bg-[#d2cab7] border-2 border-[#007a82] text-[#1c2128] font-mono text-xs rounded shadow-sm hover:bg-[#007a82] hover:text-[#eae5d7] transition-all"
+                >
+                  <span className="flex items-center gap-2 font-bold">
+                    <Compass size={13} />
+                    <span>PURAH PAD RUNE:</span> {activeTabObj.label}
+                  </span>
+                  <ChevronDown size={14} className={`transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                </button>
+
+                <AnimatePresence>
+                  {isDropdownOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      className="absolute left-0 mt-2 w-72 bg-[#dfd8c7] border-2 border-[#007a82] p-2 shadow-xl z-40 space-y-1 rounded"
+                    >
+                      <div className="text-[10px] font-mono text-[#1c2128]/60 px-2 py-0.5 border-b border-[#007a82]/30 uppercase tracking-widest">
+                        ✦ ANCIENT SHEIKAH RUNES:
+                      </div>
+                      {NAV_TABS.map((tab) => (
+                        <button
+                          key={tab.id}
+                          onClick={() => {
+                            setActiveTab(tab.id);
+                            setIsDropdownOpen(false);
+                            store.addToast(`ZONAI RUNE: ${tab.label.toUpperCase()}`);
+                          }}
+                          className={`w-full text-left px-3 py-1.5 text-xs font-mono transition-all flex items-center justify-between rounded ${
+                            activeTab === tab.id
+                              ? 'bg-[#007a82] text-[#eae5d7] font-bold'
+                              : 'text-[#1c2128]/80 hover:bg-[#007a82]/15 hover:text-[#1c2128]'
+                          }`}
+                        >
+                          <span>{tab.zonaiLabel}</span>
+                          <span className="text-[10px] opacity-70">✦ RUN</span>
+                        </button>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Quick Rune Pills */}
+              <div className="flex flex-wrap gap-1.5">
+                {NAV_TABS.map((t) => (
+                  <button
+                    key={t.id}
+                    onClick={() => setActiveTab(t.id)}
+                    className={`px-3 py-1 text-xs font-mono transition-all border rounded-full ${
+                      activeTab === t.id
+                        ? 'bg-[#007a82] text-[#eae5d7] border-[#007a82] font-bold shadow-sm'
+                        : 'bg-[#d2cab7] text-[#1c2128]/70 hover:text-[#1c2128] border-[#a89d84]'
+                    }`}
+                  >
+                    ✦ {t.label}
                   </button>
                 ))}
               </div>

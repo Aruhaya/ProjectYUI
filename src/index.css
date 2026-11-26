@@ -104,6 +104,184 @@ body {
   box-shadow: 7px 7px 0px #ffffff;
 }
 
+/* =========================================================================
+   LIGHT THEMES (Warm Off-White / Parchment - No Harsh Flashbang Glare)
+   ========================================================================= */
+
+/* 4. THEME: NIER:AUTOMATA (YoRHa Archive Terminal - Muted Warm Ivory) */
+[data-theme="nier"] {
+  --theme-bg: #e4e1d8;
+  --theme-surface: #d8d4c9;
+  --theme-border: #9c9586;
+  --theme-accent: #78644b;
+  --theme-font-head: 'Space Mono', monospace;
+  --theme-font-body: 'Share Tech Mono', monospace;
+}
+[data-theme="nier"] body,
+[data-theme="nier"].app-container {
+  background-color: #e4e1d8;
+  background-image: 
+    radial-gradient(circle at 10% 20%, #ebe8df 0%, #dbd7cc 100%);
+  color: #242422;
+  font-family: var(--theme-font-head);
+}
+[data-theme="nier"] .sao-panel {
+  background-color: #d8d4c9;
+  border-color: #a69f90;
+  border-radius: 0.25rem;
+  box-shadow: 0 2px 8px rgba(50, 45, 35, 0.08);
+  color: #242422;
+}
+[data-theme="nier"] .sao-panel:hover {
+  border-color: #78644b;
+  box-shadow: 0 4px 16px rgba(120, 100, 75, 0.2);
+}
+
+/* 5. THEME: ZELDA TOTK (Purah Pad / Zonai Ancient Parchment) */
+[data-theme="zonai"] {
+  --theme-bg: #eae5d7;
+  --theme-surface: #dfd8c7;
+  --theme-border: #a89d84;
+  --theme-accent: #007a82;
+  --theme-font-head: 'Orbitron', 'Space Grotesk', sans-serif;
+  --theme-font-body: 'Share Tech Mono', monospace;
+}
+[data-theme="zonai"] body,
+[data-theme="zonai"].app-container {
+  background-color: #eae5d7;
+  background-image: 
+    radial-gradient(circle at 90% 10%, #f0ecdf 0%, #e2dcce 100%);
+  color: #1c2128;
+  font-family: var(--theme-font-head);
+}
+[data-theme="zonai"] .sao-panel {
+  background-color: #dfd8c7;
+  border-color: #b0a58b;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(30, 45, 45, 0.08);
+  color: #1c2128;
+}
+[data-theme="zonai"] .sao-panel:hover {
+  border-color: #007a82;
+  box-shadow: 0 4px 16px rgba(0, 122, 130, 0.2);
+}
+
+/* Light Theme Text & Surface Inversions */
+[data-theme="nier"] .text-white,
+[data-theme="zonai"] .text-white {
+  color: #1f2024 !important;
+}
+[data-theme="nier"] .text-white\/90,
+[data-theme="zonai"] .text-white\/90 {
+  color: #292a30 !important;
+}
+[data-theme="nier"] .text-white\/80,
+[data-theme="zonai"] .text-white\/80 {
+  color: #383a42 !important;
+}
+[data-theme="nier"] .text-white\/70,
+[data-theme="zonai"] .text-white\/70 {
+  color: #4a4c57 !important;
+}
+[data-theme="nier"] .text-white\/60,
+[data-theme="zonai"] .text-white\/60 {
+  color: #5c5e6b !important;
+}
+[data-theme="nier"] .text-white\/50,
+[data-theme="zonai"] .text-white\/50 {
+  color: #6e7180 !important;
+}
+[data-theme="nier"] .text-white\/40,
+[data-theme="zonai"] .text-white\/40 {
+  color: #828594 !important;
+}
+[data-theme="nier"] .text-white\/30,
+[data-theme="zonai"] .text-white\/30 {
+  color: #9699a8 !important;
+}
+
+[data-theme="nier"] .text-sao-text,
+[data-theme="zonai"] .text-sao-text {
+  color: #242422 !important;
+}
+[data-theme="nier"] .text-sao-text\/90,
+[data-theme="zonai"] .text-sao-text\/90 {
+  color: #2b2b28 !important;
+}
+[data-theme="nier"] .text-sao-text\/70,
+[data-theme="zonai"] .text-sao-text\/70 {
+  color: #4f5049 !important;
+}
+[data-theme="nier"] .text-sao-text\/60,
+[data-theme="zonai"] .text-sao-text\/60 {
+  color: #5f6057 !important;
+}
+[data-theme="nier"] .text-sao-text\/50,
+[data-theme="zonai"] .text-sao-text\/50 {
+  color: #707368 !important;
+}
+[data-theme="nier"] .text-sao-text\/40,
+[data-theme="zonai"] .text-sao-text\/40 {
+  color: #838578 !important;
+}
+
+/* Light Theme Card Inner Backgrounds */
+[data-theme="nier"] .bg-sao-bg,
+[data-theme="nier"] .bg-sao-bg\/70,
+[data-theme="nier"] .bg-sao-bg\/80,
+[data-theme="nier"] .bg-sao-bg\/60 {
+  background-color: #cfcbbe !important;
+}
+[data-theme="zonai"] .bg-sao-bg,
+[data-theme="zonai"] .bg-sao-bg\/70,
+[data-theme="zonai"] .bg-sao-bg\/80,
+[data-theme="zonai"] .bg-sao-bg\/60 {
+  background-color: #d6cfbe !important;
+}
+
+[data-theme="nier"] .bg-sao-surface,
+[data-theme="nier"] .bg-sao-surface\/70 {
+  background-color: #ded9cd !important;
+  color: #242422 !important;
+}
+[data-theme="zonai"] .bg-sao-surface,
+[data-theme="zonai"] .bg-sao-surface\/70 {
+  background-color: #e4dece !important;
+  color: #1c2128 !important;
+}
+
+[data-theme="nier"] .border-sao-border,
+[data-theme="nier"] .border-sao-border\/40,
+[data-theme="nier"] .border-sao-border\/50 {
+  border-color: #a8a090 !important;
+}
+[data-theme="zonai"] .border-sao-border,
+[data-theme="zonai"] .border-sao-border\/40,
+[data-theme="zonai"] .border-sao-border\/50 {
+  border-color: #b0a48b !important;
+}
+
+/* Color Accent Adaptations for Light Themes */
+[data-theme="nier"] .text-sao-blue { color: #325a7d !important; }
+[data-theme="nier"] .text-sao-mint { color: #286b40 !important; }
+[data-theme="nier"] .text-sao-purple { color: #5f3e7a !important; }
+[data-theme="nier"] .text-sao-peach { color: #8a5023 !important; }
+
+[data-theme="zonai"] .text-sao-blue { color: #00707a !important; }
+[data-theme="zonai"] .text-sao-mint { color: #236940 !important; }
+[data-theme="zonai"] .text-sao-purple { color: #69407d !important; }
+[data-theme="zonai"] .text-sao-peach { color: #945719 !important; }
+
+/* Light Theme Input & Select Elements */
+[data-theme="nier"] select,
+[data-theme="nier"] input,
+[data-theme="zonai"] select,
+[data-theme="zonai"] input {
+  background-color: #cfcbbf !important;
+  color: #1f2024 !important;
+  border-color: #9e9584 !important;
+}
+
 /* Base Panel Rules */
 .sao-panel {
   @apply bg-sao-surface border border-sao-border shadow-md transition-all duration-300;

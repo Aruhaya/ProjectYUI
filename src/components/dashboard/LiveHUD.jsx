@@ -408,7 +408,7 @@ export default function LiveHUD({ store }) {
         </div>
 
         {/* Matrix Grid of Theory Subject Nodes (Labs excluded from target scores) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {store.subjects.filter(s => s.type !== 'LAB').map((sub) => {
             const maxISA = sub.config?.maxISA ?? sub.maxISA ?? 15;
             const maxMSE = sub.config?.maxMSE ?? sub.maxMSE ?? 20;
@@ -434,34 +434,38 @@ export default function LiveHUD({ store }) {
             return (
               <div
                 key={sub.id}
-                className={`p-4 rounded-xl bg-sao-bg/70 border ${sub.border} flex flex-col justify-between space-y-3 transition-all hover:border-sao-blue/80`}
+                className={`p-4 rounded-xl bg-sao-bg/70 border ${sub.border} flex flex-col justify-between space-y-3 transition-all hover:border-sao-blue/80 min-w-0 overflow-hidden`}
               >
-                <div>
+                <div className="min-w-0">
                   {/* Top Row: Code, Component Type & Target Pill Dropdown */}
-                  <div className="flex justify-between items-start gap-2">
-                    <div>
-                      <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap sm:flex-nowrap justify-between items-start gap-2 min-w-0">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-xs font-bold text-white font-mono">{sub.code}</span>
-                        <span className="text-[9px] px-1.5 py-0.2 rounded font-mono bg-sao-mint/15 text-sao-mint border border-sao-mint/30">
+                        <span className="text-[9px] px-1.5 py-0.2 rounded font-mono bg-sao-mint/15 text-sao-mint border border-sao-mint/30 shrink-0">
                           THEORY
                         </span>
+                        <span className="text-[10px] text-sao-text/40 font-mono shrink-0">
+                          {sub.credits ?? 2}Cr
+                        </span>
                       </div>
-                      <h4 className="text-xs font-bold text-sao-text/90 mt-0.5 truncate max-w-[170px]" title={sub.name}>
+                      <h4 className="text-xs font-bold text-sao-text/90 mt-0.5 truncate" title={sub.name}>
                         {sub.name}
                       </h4>
                     </div>
 
                     {/* Inline Target Grade Selector Pill */}
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1 shrink-0 self-start">
                       <select
+                        aria-label={`Target grade for ${sub.code}`}
                         value={targetPoints}
                         onChange={(e) => store.updateSubjectTarget(sub.id, Number(e.target.value))}
                         title="Tweak target grade for this node"
-                        className="bg-sao-surface border border-sao-border rounded px-2 py-0.5 text-[11px] font-bold text-sao-blue focus:outline-none focus:border-sao-blue cursor-pointer"
+                        className="bg-sao-surface border border-sao-border rounded px-2 py-0.5 text-[11px] font-bold text-sao-blue focus:outline-none focus:border-sao-blue cursor-pointer shrink-0 max-w-[95px] sm:max-w-[105px]"
                       >
                         {GRADING_SCALE.map(g => (
                           <option key={g.points} value={g.points}>
-                            {g.grade} ({g.points} Pt)
+                            {g.grade} ({g.points}P)
                           </option>
                         ))}
                       </select>
@@ -490,11 +494,11 @@ export default function LiveHUD({ store }) {
                     if (trajectory?.hasMSE2) {
                       if (trajectory.isMse2Completed) {
                         return (
-                          <div className="mt-2.5 flex items-center justify-between text-[11px] bg-sao-mint/10 border border-sao-mint/40 px-2.5 py-1.5 rounded-lg">
+                          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 text-[11px] bg-sao-mint/10 border border-sao-mint/40 px-2.5 py-1.5 rounded-lg min-w-0">
                             <span className="text-sao-mint font-bold flex items-center gap-1">
                               ✓ MSE-2 LOCKED ({trajectory.recordedMse2}/{maxMSE})
                             </span>
-                            <div className="flex items-center gap-1 font-bold">
+                            <div className="flex items-center gap-1 font-bold shrink-0">
                               <span className="text-sao-text/60">ESE:</span>
                               <span className="text-sao-mint">{trajectory.eseSprint.requiredESE}/{maxESE} M</span>
                             </div>
@@ -502,9 +506,9 @@ export default function LiveHUD({ store }) {
                         );
                       }
                       return (
-                        <div className="mt-2.5 flex items-center justify-between text-[11px] bg-sao-surface/70 px-2.5 py-1.5 rounded-lg border border-sao-border/50">
-                          <span className="text-sao-text/60">Milestone Plan:</span>
-                          <div className="flex items-center gap-1 font-bold">
+                        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 text-[11px] bg-sao-surface/70 px-2.5 py-1.5 rounded-lg border border-sao-border/50 min-w-0">
+                          <span className="text-sao-text/60">Milestone:</span>
+                          <div className="flex items-center gap-1 font-bold shrink-0">
                             <span className="text-sao-peach">MSE-2: {trajectory.scenarios.pace.targetMse2}/{maxMSE}</span>
                             <span className="text-sao-text/30">→</span>
                             <span className="text-sao-mint">ESE: {trajectory.scenarios.pace.requiredESE}/{maxESE}</span>
