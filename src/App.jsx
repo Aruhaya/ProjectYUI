@@ -27,8 +27,8 @@ import {
 const SKINS = [
   {
     id: 'sao',
-    name: 'SAO // AINCRAD',
-    short: 'SAO',
+    name: 'AINCRAD // CLASSIC',
+    short: 'AINCRAD',
     font: 'Orbitron',
     color: '#93c5fd',
     accentBorder: 'border-blue-400/50',
@@ -38,8 +38,8 @@ const SKINS = [
   },
   {
     id: 'cyberpunk',
-    name: 'CYBER // 2077',
-    short: 'CYBER',
+    name: 'NETRUNNER // 2077',
+    short: 'NETRUNNER',
     font: 'Chakra Petch',
     color: '#fcee0a',
     accentBorder: 'border-yellow-400/70',
@@ -49,8 +49,8 @@ const SKINS = [
   },
   {
     id: 'persona',
-    name: 'PERSONA 5',
-    short: 'P5',
+    name: 'PHANTOM // METAVERSE',
+    short: 'PHANTOM',
     font: 'Bebas Neue',
     color: '#e60012',
     accentBorder: 'border-red-600/70',
@@ -59,26 +59,26 @@ const SKINS = [
     desc: 'Phantom Thieves Slanted Comic UI (Dark)'
   },
   {
-    id: 'nier',
-    name: 'NIER // YORHA ☼',
-    short: 'NIER ☼',
-    font: 'Space Mono',
-    color: '#78644b',
-    accentBorder: 'border-[#78644b]/70',
+    id: 'chaldea',
+    name: 'CHALDEA // ARCTIC ☼',
+    short: 'CHALDEA ☼',
+    font: 'Orbitron',
+    color: '#1d4ed8',
+    accentBorder: 'border-blue-700/70',
     icon: BookOpen,
     isLight: true,
-    desc: 'Pod 042 Warm Ivory Command Archive (Soft Light)'
+    desc: 'Arctic Observatory Frost Terminal (Cool Light)'
   },
   {
-    id: 'zonai',
-    name: 'ZELDA // PURAH ☼',
-    short: 'ZONAI ☼',
-    font: 'Orbitron',
-    color: '#007a82',
-    accentBorder: 'border-[#007a82]/70',
+    id: 'valley',
+    name: 'VALLEY // CODEX ☼',
+    short: 'VALLEY ☼',
+    font: 'Space Grotesk',
+    color: '#15803d',
+    accentBorder: 'border-emerald-700/70',
     icon: Compass,
     isLight: true,
-    desc: 'Ancient Warm Parchment Sheikah Slate (Soft Light)'
+    desc: 'Windship Airway Vintage Linen Codex (Warm Light)'
   }
 ];
 
@@ -89,8 +89,8 @@ const NAV_TABS = [
     saoLabel: '⚔️ [01] MAIN HUD (Overview & Safe-Line)',
     cyberLabel: '[RAM 2] DAEMON_OVERVIEW.exe',
     personaLabel: '★ [MISSION 01] PALACE OVERVIEW',
-    nierLabel: '[RECORD 01] FIELD STATUS MATRIX',
-    zonaiLabel: '✦ [RUNE 01] HUD & COMPASS MATRIX',
+    chaldeaLabel: '[OBSERVATION 01] CHALDEAS HUD & MATRIX',
+    valleyLabel: '✦ [CODEX 01] AIRSHIP FLIGHT HUD & MATRIX',
     icon: Terminal
   },
   { 
@@ -99,8 +99,8 @@ const NAV_TABS = [
     saoLabel: '🛡️ [02] ATTENDANCE CRYSTAL (Safe to Skip)',
     cyberLabel: '[RAM 4] ICE_BREACH_ATTENDANCE.sh',
     personaLabel: '★ [MISSION 02] ATTENDANCE TRIAL',
-    nierLabel: '[RECORD 02] ATTENDANCE RATIOS & LABS',
-    zonaiLabel: '✦ [RUNE 02] ATTENDANCE SHRINE TRIAL',
+    chaldeaLabel: '[OBSERVATION 02] ATTENDANCE MONITOR & LABS',
+    valleyLabel: '✦ [CODEX 02] ATTENDANCE AIR-LOG & LABS',
     icon: Target
   },
   { 
@@ -109,8 +109,8 @@ const NAV_TABS = [
     saoLabel: '🎯 [03] BREACH PROTOCOL (MSE-2 & SGPA)',
     cyberLabel: '[RAM 6] NEURAL_SGPA_PREDICTOR.bin',
     personaLabel: '★ [MISSION 03] ALL-OUT ATTACK SGPA',
-    nierLabel: '[RECORD 03] SGPA BREACH SIMULATION',
-    zonaiLabel: '✦ [RUNE 03] SGPA SAFE-LINE ALCHEMY',
+    chaldeaLabel: '[OBSERVATION 03] SGPA SAFE-LINE BREACH',
+    valleyLabel: '✦ [CODEX 03] SGPA SAFE-LINE NAVIGATION',
     icon: Crosshair
   },
   { 
@@ -119,8 +119,8 @@ const NAV_TABS = [
     saoLabel: '❄️ [04] WINTER ARC (Training Grounds)',
     cyberLabel: '[RAM 2] WINTER_ARC_SUITE.bat',
     personaLabel: '★ [MISSION 04] VELVET ROOM ARC',
-    nierLabel: '[RECORD 04] WINTER ARC COMBAT RECS',
-    zonaiLabel: '✦ [RUNE 04] WINTER ARC SHRINE QUEST',
+    chaldeaLabel: '[OBSERVATION 04] ARCTIC TRAINING ARC',
+    valleyLabel: '✦ [CODEX 04] VALLEY TRAINING CODEX',
     icon: Calendar
   }
 ];
@@ -130,7 +130,10 @@ export default function App() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('yui_theme') || 'sao';
+      let saved = localStorage.getItem('yui_theme') || 'sao';
+      if (saved === 'nier') saved = 'chaldea';
+      if (saved === 'zonai') saved = 'valley';
+      return saved;
     } catch {
       return 'sao';
     }
@@ -164,24 +167,27 @@ export default function App() {
   return (
     <div 
       data-theme={theme} 
-      className="app-container w-full min-h-screen p-3 sm:p-6 lg:p-10 relative overflow-x-hidden transition-all duration-500 ease-out"
+      className="app-container w-full min-h-screen p-2.5 sm:p-5 md:p-8 lg:p-10 relative overflow-x-hidden transition-all duration-500 ease-out"
     >
       {/* =========================================================================
-          TOP UNIVERSE / SKIN MATRIX SELECTOR (ALWAYS ACCESSIBLE)
+          TOP UNIVERSE / SKIN MATRIX SELECTOR (ALWAYS ACCESSIBLE ACROSS ALL SCREENS)
           ========================================================================= */}
-      <header className="sticky top-0 z-50 mb-6 w-full max-w-6xl mx-auto backdrop-blur-none">
-        <div className="sao-panel p-2.5 sm:p-3 flex flex-wrap justify-between items-center gap-3">
+      <header className="sticky top-0 z-50 mb-5 sm:mb-6 w-full max-w-6xl mx-auto backdrop-blur-none">
+        <div className="sao-panel p-2 sm:p-3 flex flex-wrap justify-between items-center gap-2.5 sm:gap-3">
           
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-sao-accent animate-ping" />
-            <span className="text-[11px] font-mono tracking-widest text-white/70 uppercase">
-              UNIVERSAL SYSTEM ENGINE // <strong className="text-white">{activeSkinObj.name}</strong>
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-sao-accent animate-ping shrink-0" />
+            <span className="theme-nav-title text-[10px] sm:text-[11px] font-mono tracking-wider uppercase truncate">
+              ENGINE // <strong className="theme-nav-badge font-bold">{activeSkinObj.name}</strong>
             </span>
           </div>
 
-          {/* SKIN SWITCHER BUTTONS */}
-          <nav aria-label="Game/Anime Skin Switcher" className="flex items-center gap-1.5 bg-black/50 p-1 rounded border border-sao-border">
-            <div className="hidden md:flex items-center gap-1 px-2 text-[10px] font-mono text-white/40 tracking-widest border-r border-sao-border mr-1">
+          {/* SKIN SWITCHER BUTTONS (RESPONSIVE HORIZONTAL SCROLL ON MOBILE, HIGH CONTRAST) */}
+          <nav 
+            aria-label="Universal Skin Switcher" 
+            className="skin-nav-container flex items-center gap-1 sm:gap-1.5 p-1 rounded-lg border overflow-x-auto max-w-full"
+          >
+            <div className="hidden lg:flex items-center gap-1 px-1.5 text-[10px] font-mono tracking-widest border-r border-sao-border mr-1 opacity-60">
               <Sparkles size={11} className="text-sao-accent" />
               <span>SKIN:</span>
             </div>
@@ -192,14 +198,14 @@ export default function App() {
                 <button
                   key={s.id}
                   onClick={() => handleSelectTheme(s.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1 text-xs font-mono tracking-wider uppercase transition-all duration-300 rounded ${
+                  className={`skin-nav-btn shrink-0 flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 text-xs font-mono tracking-wider uppercase transition-all duration-300 rounded ${
                     isActive
-                      ? 'bg-sao-surface text-white font-bold border shadow-sm'
-                      : 'text-white/50 hover:text-white hover:bg-white/5 border border-transparent'
+                      ? 'active font-bold border shadow-sm'
+                      : 'border border-transparent'
                   }`}
                   style={{
                     borderColor: isActive ? s.color : 'transparent',
-                    boxShadow: isActive ? `0 0 12px ${s.color}35` : 'none'
+                    boxShadow: isActive ? `0 0 10px ${s.color}35` : 'none'
                   }}
                   title={s.desc}
                 >
@@ -541,40 +547,40 @@ export default function App() {
       )}
 
       {/* =========================================================================
-          THEME 4: NIER // YORHA (POD 042 COMMAND ARCHIVE - WARM IVORY LIGHT THEME)
+          THEME 4: CHALDEA // ARCTIC (SHEBA OBSERVATION FACILITY - COOL FROST LIGHT)
           ========================================================================= */}
-      {theme === 'nier' && (
-        <section className="max-w-6xl mx-auto mb-6 space-y-3 font-['Space_Mono']">
-          <div className="sao-panel p-4 border-2 border-[#78644b] bg-[#d8d4c9] text-[#242422] relative shadow-[0_2px_12px_rgba(120,100,75,0.15)]">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-[#78644b]/30 pb-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded bg-[#78644b]/15 border border-[#78644b] flex items-center justify-center text-[#78644b]">
+      {theme === 'chaldea' && (
+        <section className="max-w-6xl mx-auto mb-6 space-y-3 font-['Orbitron']">
+          <div className="sao-panel p-4 border-2 border-[#1d4ed8] bg-white text-[#0f172a] relative shadow-[0_4px_16px_rgba(29,78,216,0.12)] rounded-lg">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-[#1d4ed8]/20 pb-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-lg bg-[#1d4ed8]/10 border border-[#1d4ed8] flex items-center justify-center text-[#1d4ed8] shrink-0">
                   <BookOpen size={20} />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold text-[#78644b] tracking-wider uppercase">[POD 042 // TACTICAL ARCHIVE]</span>
-                    <span className="text-[10px] bg-[#3b6348]/15 text-[#286b40] px-1.5 py-0.2 rounded font-bold">STABLE</span>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[11px] font-bold text-[#1d4ed8] tracking-wider uppercase">[CHALDEAS // ARCTIC OBSERVATORY]</span>
+                    <span className="text-[10px] bg-[#1d4ed8]/10 text-[#1d4ed8] px-1.5 py-0.2 rounded font-bold">SUB-ZERO DOME</span>
                   </div>
-                  <h1 className="text-lg font-bold text-[#242422] tracking-wide uppercase">
-                    YoRHa FIELD COMMAND: EXCS DATA MATRIX
+                  <h1 className="text-base sm:text-lg font-bold text-[#0f172a] tracking-wide uppercase truncate">
+                    HUMANITY OBSERVATION ENGINE: EXCS
                   </h1>
-                  <p className="text-[10px] text-[#242422]/60">RECORD NO. 11945 // BUNKER SYNC: OPTIMAL</p>
+                  <p className="text-[10px] text-[#475569] font-mono">SHEBA OBSERVATION SYSTEM // CHALDEAS CORE: SYNCHRONIZED</p>
                 </div>
               </div>
 
-              {/* YoRHa HP & MP Meters */}
-              <div className="w-full md:w-60 space-y-1.5 text-xs font-mono">
+              {/* Arctic HP & MP Gauges */}
+              <div className="w-full md:w-60 space-y-1.5 text-xs font-mono shrink-0">
                 <div>
                   <div className="flex justify-between text-[11px] mb-0.5">
-                    <span className="text-[#286b40] font-bold flex items-center gap-1">
+                    <span className="text-[#059669] font-bold flex items-center gap-1">
                       <Activity size={11} /> ATTENDANCE (HP)
                     </span>
-                    <span className="font-bold text-[#242422]">{masterHP.toFixed(1)}%</span>
+                    <span className="font-bold text-[#0f172a]">{masterHP.toFixed(1)}%</span>
                   </div>
-                  <div className="w-full h-2 bg-[#cfcbbf] rounded overflow-hidden border border-[#9c9586]">
+                  <div className="w-full h-2 bg-[#f1f5f9] rounded-full overflow-hidden border border-[#cbd5e1]">
                     <div 
-                      className="h-full bg-[#3b6348] transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-[#059669] to-[#10b981] transition-all duration-500 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.3)]"
                       style={{ width: `${Math.min(masterHP, 100)}%` }}
                     />
                   </div>
@@ -582,14 +588,14 @@ export default function App() {
 
                 <div>
                   <div className="flex justify-between text-[11px] mb-0.5">
-                    <span className="text-[#325a7d] font-bold flex items-center gap-1">
+                    <span className="text-[#1d4ed8] font-bold flex items-center gap-1">
                       <Sparkles size={11} /> TARGET SGPA (MP)
                     </span>
-                    <span className="font-bold text-[#242422]">{masterMP.toFixed(2)} / 10.0</span>
+                    <span className="font-bold text-[#0f172a]">{masterMP.toFixed(2)} / 10.0</span>
                   </div>
-                  <div className="w-full h-2 bg-[#cfcbbf] rounded overflow-hidden border border-[#9c9586]">
+                  <div className="w-full h-2 bg-[#f1f5f9] rounded-full overflow-hidden border border-[#cbd5e1]">
                     <div 
-                      className="h-full bg-[#325a7d] transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-[#1d4ed8] to-[#0284c7] transition-all duration-500 rounded-full shadow-[0_0_8px_rgba(29,78,216,0.3)]"
                       style={{ width: `${Math.min((masterMP / 10) * 100, 100)}%` }}
                     />
                   </div>
@@ -597,16 +603,16 @@ export default function App() {
               </div>
             </div>
 
-            {/* YoRHa Archive Dropdown & Military Tabs */}
+            {/* Arctic Dropdown & Observational Pills */}
             <div className="pt-3 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
               <div className="relative">
                 <button
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                  className="w-full sm:w-auto flex items-center justify-between gap-3 px-4 py-2 bg-[#cfcbbf] border-2 border-[#78644b] text-[#242422] font-mono text-xs shadow-sm hover:bg-[#78644b] hover:text-[#e4e1d8] transition-all"
+                  className="w-full sm:w-auto flex items-center justify-between gap-3 px-4 py-2 bg-[#f8fafc] border-2 border-[#1d4ed8] text-[#0f172a] font-mono text-xs rounded shadow-sm hover:bg-[#1d4ed8] hover:text-white transition-all"
                 >
                   <span className="flex items-center gap-2 font-bold">
                     <BookOpen size={13} />
-                    <span>POD 042 ARCHIVE:</span> {activeTabObj.label}
+                    <span>SHEBA PROTOCOL:</span> {activeTabObj.label}
                   </span>
                   <ChevronDown size={14} className={`transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -617,10 +623,10 @@ export default function App() {
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      className="absolute left-0 mt-2 w-72 bg-[#d8d4c9] border-2 border-[#78644b] p-2 shadow-xl z-40 space-y-1"
+                      className="absolute left-0 mt-2 w-72 bg-white border-2 border-[#1d4ed8] p-2 shadow-xl z-40 space-y-1 rounded-lg"
                     >
-                      <div className="text-[10px] font-mono text-[#242422]/60 px-2 py-0.5 border-b border-[#78644b]/30 uppercase tracking-widest">
-                        // YORHA CLASSIFIED SECTORS:
+                      <div className="text-[10px] font-mono text-[#475569] px-2 py-0.5 border-b border-[#cbd5e1] uppercase tracking-widest">
+                        // CHALDEAS OBSERVATION SECTORS:
                       </div>
                       {NAV_TABS.map((tab) => (
                         <button
@@ -628,16 +634,16 @@ export default function App() {
                           onClick={() => {
                             setActiveTab(tab.id);
                             setIsDropdownOpen(false);
-                            store.addToast(`YORHA ARCHIVE: ${tab.label.toUpperCase()}`);
+                            store.addToast(`CHALDEAS PROTOCOL: ${tab.label.toUpperCase()}`);
                           }}
-                          className={`w-full text-left px-3 py-1.5 text-xs font-mono transition-all flex items-center justify-between ${
+                          className={`w-full text-left px-3 py-1.5 text-xs font-mono transition-all flex items-center justify-between rounded ${
                             activeTab === tab.id
-                              ? 'bg-[#78644b] text-[#e4e1d8] font-bold'
-                              : 'text-[#242422]/80 hover:bg-[#78644b]/15 hover:text-[#242422]'
+                              ? 'bg-[#1d4ed8] text-white font-bold'
+                              : 'text-[#334155] hover:bg-[#1d4ed8]/10 hover:text-[#1d4ed8]'
                           }`}
                         >
-                          <span>{tab.nierLabel}</span>
-                          <span className="text-[10px] opacity-70">[OPEN]</span>
+                          <span>{tab.chaldeaLabel}</span>
+                          <span className="text-[10px] opacity-70">[RUN]</span>
                         </button>
                       ))}
                     </motion.div>
@@ -645,16 +651,16 @@ export default function App() {
                 </AnimatePresence>
               </div>
 
-              {/* Quick NieR Tabs */}
+              {/* Quick Arctic Tabs */}
               <div className="flex flex-wrap gap-1.5">
                 {NAV_TABS.map((t) => (
                   <button
                     key={t.id}
                     onClick={() => setActiveTab(t.id)}
-                    className={`px-3 py-1 text-xs font-mono transition-all border ${
+                    className={`px-3 py-1 text-xs font-mono transition-all border rounded ${
                       activeTab === t.id
-                        ? 'bg-[#78644b] text-[#e4e1d8] border-[#78644b] font-bold shadow-sm'
-                        : 'bg-[#cfcbbf] text-[#242422]/70 hover:text-[#242422] border-[#9c9586]'
+                        ? 'bg-[#1d4ed8] text-white border-[#1d4ed8] font-bold shadow-sm'
+                        : 'bg-[#f8fafc] text-[#334155] hover:text-[#0f172a] border-[#cbd5e1]'
                     }`}
                   >
                     [{t.label.toUpperCase()}]
@@ -667,40 +673,40 @@ export default function App() {
       )}
 
       {/* =========================================================================
-          THEME 5: ZELDA // PURAH PAD (ANCIENT WARM PARCHMENT & ZONAI LIGHT THEME)
+          THEME 5: VALLEY // WIND CODEX (AIRWAY LOGBOOK - WARM VINTAGE LINEN LIGHT)
           ========================================================================= */}
-      {theme === 'zonai' && (
-        <section className="max-w-6xl mx-auto mb-6 space-y-3 font-['Share_Tech_Mono']">
-          <div className="sao-panel p-4 border-2 border-[#007a82] bg-[#dfd8c7] text-[#1c2128] relative shadow-[0_2px_12px_rgba(0,122,130,0.15)] rounded-lg">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-[#007a82]/30 pb-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#007a82]/15 border-2 border-[#007a82] flex items-center justify-center text-[#007a82]">
+      {theme === 'valley' && (
+        <section className="max-w-6xl mx-auto mb-6 space-y-3 font-['Space_Grotesk']">
+          <div className="sao-panel p-4 border-2 border-[#15803d] bg-[#ece3d4] text-[#261c14] relative shadow-[0_4px_16px_rgba(21,128,61,0.12)] rounded-lg">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-[#15803d]/20 pb-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-full bg-[#15803d]/15 border-2 border-[#15803d] flex items-center justify-center text-[#15803d] shrink-0">
                   <Compass size={20} />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold text-[#007a82] tracking-wider uppercase">✦ PURAH PAD OS v2.4 // HYRULE SURVEY</span>
-                    <span className="text-[10px] bg-[#007a82]/15 text-[#007a82] px-1.5 py-0.2 rounded font-bold">5 CELLS</span>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[11px] font-bold text-[#15803d] tracking-wider uppercase">✦ VALLEY AIRSHIP FLEET // FLIGHT LOG</span>
+                    <span className="text-[10px] bg-[#15803d]/15 text-[#15803d] px-1.5 py-0.2 rounded font-bold">14 KNOTS WIND</span>
                   </div>
-                  <h1 className="text-lg font-bold text-[#1c2128] tracking-wide uppercase font-['Orbitron']">
-                    ZONAI ANCIENT ARCHIVE: EXCS
+                  <h1 className="text-base sm:text-lg font-bold text-[#261c14] tracking-wide uppercase truncate">
+                    GUNSHIP AIRWAY NAVIGATION CODEX: EXCS
                   </h1>
-                  <p className="text-[10px] text-[#1c2128]/60">KAMOTHE RESEARCH SHRINE // BATTERY FULL</p>
+                  <p className="text-[10px] text-[#574332] font-mono">VALLEY OF THE WIND AIRWAY // PROPELLERS: 100% THRUST</p>
                 </div>
               </div>
 
-              {/* Zonai Meters */}
-              <div className="w-full md:w-60 space-y-1.5 text-xs font-mono">
+              {/* Valley Meters */}
+              <div className="w-full md:w-60 space-y-1.5 text-xs font-mono shrink-0">
                 <div>
                   <div className="flex justify-between text-[11px] mb-0.5">
-                    <span className="text-[#236940] font-bold flex items-center gap-1">
-                      <Activity size={11} /> ATTENDANCE HEALTH
+                    <span className="text-[#15803d] font-bold flex items-center gap-1">
+                      <Activity size={11} /> ATTENDANCE LEVEL
                     </span>
-                    <span className="font-bold text-[#1c2128]">{masterHP.toFixed(1)}%</span>
+                    <span className="font-bold text-[#261c14]">{masterHP.toFixed(1)}%</span>
                   </div>
-                  <div className="w-full h-2 bg-[#d2cab7] rounded-full overflow-hidden border border-[#a89d84]">
+                  <div className="w-full h-2 bg-[#ded4c1] rounded-full overflow-hidden border border-[#b8a892]">
                     <div 
-                      className="h-full bg-gradient-to-r from-[#236940] to-[#3a9660] transition-all duration-500 rounded-full"
+                      className="h-full bg-gradient-to-r from-[#15803d] to-[#22c55e] transition-all duration-500 rounded-full shadow-[0_0_8px_rgba(34,197,94,0.3)]"
                       style={{ width: `${Math.min(masterHP, 100)}%` }}
                     />
                   </div>
@@ -708,14 +714,14 @@ export default function App() {
 
                 <div>
                   <div className="flex justify-between text-[11px] mb-0.5">
-                    <span className="text-[#007a82] font-bold flex items-center gap-1">
-                      <Sparkles size={11} /> SGPA MAGIC POWER
+                    <span className="text-[#b45309] font-bold flex items-center gap-1">
+                      <Sparkles size={11} /> TARGET SGPA POWER
                     </span>
-                    <span className="font-bold text-[#1c2128]">{masterMP.toFixed(2)} / 10.0</span>
+                    <span className="font-bold text-[#261c14]">{masterMP.toFixed(2)} / 10.0</span>
                   </div>
-                  <div className="w-full h-2 bg-[#d2cab7] rounded-full overflow-hidden border border-[#a89d84]">
+                  <div className="w-full h-2 bg-[#ded4c1] rounded-full overflow-hidden border border-[#b8a892]">
                     <div 
-                      className="h-full bg-gradient-to-r from-[#007a82] to-[#28a7b0] transition-all duration-500 rounded-full"
+                      className="h-full bg-gradient-to-r from-[#b45309] to-[#f59e0b] transition-all duration-500 rounded-full shadow-[0_0_8px_rgba(245,158,11,0.3)]"
                       style={{ width: `${Math.min((masterMP / 10) * 100, 100)}%` }}
                     />
                   </div>
@@ -723,16 +729,16 @@ export default function App() {
               </div>
             </div>
 
-            {/* Dropdown & Rune Pills */}
+            {/* Dropdown & Codex Pills */}
             <div className="pt-3 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
               <div className="relative">
                 <button
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                  className="w-full sm:w-auto flex items-center justify-between gap-3 px-4 py-2 bg-[#d2cab7] border-2 border-[#007a82] text-[#1c2128] font-mono text-xs rounded shadow-sm hover:bg-[#007a82] hover:text-[#eae5d7] transition-all"
+                  className="w-full sm:w-auto flex items-center justify-between gap-3 px-4 py-2 bg-[#ded4c1] border-2 border-[#15803d] text-[#261c14] font-mono text-xs rounded shadow-sm hover:bg-[#15803d] hover:text-[#fbf8f1] transition-all"
                 >
                   <span className="flex items-center gap-2 font-bold">
                     <Compass size={13} />
-                    <span>PURAH PAD RUNE:</span> {activeTabObj.label}
+                    <span>AIRSHIP CODEX:</span> {activeTabObj.label}
                   </span>
                   <ChevronDown size={14} className={`transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -743,10 +749,10 @@ export default function App() {
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
-                      className="absolute left-0 mt-2 w-72 bg-[#dfd8c7] border-2 border-[#007a82] p-2 shadow-xl z-40 space-y-1 rounded"
+                      className="absolute left-0 mt-2 w-72 bg-[#ece3d4] border-2 border-[#15803d] p-2 shadow-xl z-40 space-y-1 rounded"
                     >
-                      <div className="text-[10px] font-mono text-[#1c2128]/60 px-2 py-0.5 border-b border-[#007a82]/30 uppercase tracking-widest">
-                        ✦ ANCIENT SHEIKAH RUNES:
+                      <div className="text-[10px] font-mono text-[#574332] px-2 py-0.5 border-b border-[#b8a892] uppercase tracking-widest">
+                        ✦ VALLEY AIRWAY LOG ENTRIES:
                       </div>
                       {NAV_TABS.map((tab) => (
                         <button
@@ -754,16 +760,16 @@ export default function App() {
                           onClick={() => {
                             setActiveTab(tab.id);
                             setIsDropdownOpen(false);
-                            store.addToast(`ZONAI RUNE: ${tab.label.toUpperCase()}`);
+                            store.addToast(`VALLEY CODEX: ${tab.label.toUpperCase()}`);
                           }}
                           className={`w-full text-left px-3 py-1.5 text-xs font-mono transition-all flex items-center justify-between rounded ${
                             activeTab === tab.id
-                              ? 'bg-[#007a82] text-[#eae5d7] font-bold'
-                              : 'text-[#1c2128]/80 hover:bg-[#007a82]/15 hover:text-[#1c2128]'
+                              ? 'bg-[#15803d] text-white font-bold'
+                              : 'text-[#382a1d] hover:bg-[#15803d]/15 hover:text-[#15803d]'
                           }`}
                         >
-                          <span>{tab.zonaiLabel}</span>
-                          <span className="text-[10px] opacity-70">✦ RUN</span>
+                          <span>{tab.valleyLabel}</span>
+                          <span className="text-[10px] opacity-70">✦ FLY</span>
                         </button>
                       ))}
                     </motion.div>
@@ -771,7 +777,7 @@ export default function App() {
                 </AnimatePresence>
               </div>
 
-              {/* Quick Rune Pills */}
+              {/* Quick Codex Pills */}
               <div className="flex flex-wrap gap-1.5">
                 {NAV_TABS.map((t) => (
                   <button
@@ -779,8 +785,8 @@ export default function App() {
                     onClick={() => setActiveTab(t.id)}
                     className={`px-3 py-1 text-xs font-mono transition-all border rounded-full ${
                       activeTab === t.id
-                        ? 'bg-[#007a82] text-[#eae5d7] border-[#007a82] font-bold shadow-sm'
-                        : 'bg-[#d2cab7] text-[#1c2128]/70 hover:text-[#1c2128] border-[#a89d84]'
+                        ? 'bg-[#15803d] text-white border-[#15803d] font-bold shadow-sm'
+                        : 'bg-[#ded4c1] text-[#382a1d] hover:text-[#15803d] border-[#b8a892]'
                     }`}
                   >
                     ✦ {t.label}
@@ -793,14 +799,14 @@ export default function App() {
       )}
 
       {/* =========================================================================
-          MAIN CONTENT AREA (LAYOUT SPLIT FOR CYBERPUNK VS CENTERED FOR SAO/PERSONA)
+          MAIN CONTENT AREA (LAYOUT SPLIT FOR CYBERPUNK VS CENTERED FOR OTHER SKINS)
           ========================================================================= */}
       <div className="max-w-6xl mx-auto z-10 relative">
         {theme === 'cyberpunk' ? (
-          /* CYBERPUNK 2077 DUAL-COLUMN SPLIT GRID */
-          <div className="flex flex-col lg:flex-row gap-6">
+          /* CYBERPUNK 2077 DUAL-COLUMN SPLIT GRID (STACKS ON MOBILE/TABLET, SIDE-BY-SIDE ON DESKTOP) */
+          <div className="flex flex-col lg:flex-row gap-4 sm:gap-6">
             {/* Left Netrunner Command Rail */}
-            <aside aria-label="Cyberdeck Hardware Rail" className="w-full lg:w-64 space-y-4">
+            <aside aria-label="Cyberdeck Hardware Rail" className="w-full lg:w-64 space-y-3 sm:space-y-4 shrink-0">
               <div className="sao-panel p-3 border border-[#fcee0a]/60 bg-black/90 font-mono text-xs">
                 <div className="text-[10px] text-[#fcee0a] border-b border-[#fcee0a]/30 pb-1 mb-2 font-bold uppercase tracking-widest flex items-center justify-between">
                   <span>// CYBERDECK RAIL</span>
@@ -902,12 +908,12 @@ export default function App() {
       <RadialMenu setActiveTab={setActiveTab} theme={theme} />
 
       {/* FOOTER STATUS STAMP */}
-      <footer className="max-w-6xl mx-auto pt-10 pb-6 text-center text-[10px] font-mono text-white/30 tracking-widest uppercase border-t border-sao-border/40 flex flex-col sm:flex-row justify-between items-center gap-2">
-        <div>VIT EXCS SEM-I // ACADEMIC SURVIVAL-HUD v2.5</div>
-        <div className="flex items-center gap-2">
-          <span>ACTIVE UNIVERSE: <strong className="text-white/70">{activeSkinObj.name}</strong></span>
+      <footer className="max-w-6xl mx-auto pt-8 pb-6 text-center text-[10px] font-mono text-sao-text/40 tracking-widest uppercase border-t border-sao-border/40 flex flex-col sm:flex-row justify-between items-center gap-2">
+        <div>VIT EXCS SEM-I // ACADEMIC SURVIVAL-HUD v2.6</div>
+        <div className="flex items-center gap-2 flex-wrap justify-center">
+          <span>ACTIVE UNIVERSE: <strong className="text-sao-text/80">{activeSkinObj.name}</strong></span>
           <span>•</span>
-          <span>FONT STACK: <strong className="text-white/70">{activeSkinObj.font}</strong></span>
+          <span>FONT STACK: <strong className="text-sao-text/80">{activeSkinObj.font}</strong></span>
         </div>
       </footer>
     </div>

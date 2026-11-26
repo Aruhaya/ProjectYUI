@@ -105,7 +105,7 @@ export default function LiveHUD({ store }) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* LEFT 2 COLUMNS: TODAY PROTOCOL TIMETABLE */}
-        <div className="sao-panel p-6 lg:col-span-2 flex flex-col justify-between relative overflow-hidden">
+        <div className="sao-panel p-4 sm:p-6 lg:col-span-2 flex flex-col justify-between relative overflow-hidden">
           {/* Top-Right Backup / Restore Controls */}
           <div className="absolute top-0 right-0 p-4 flex items-center gap-3">
             <button
@@ -378,7 +378,7 @@ export default function LiveHUD({ store }) {
       </div>
 
       {/* LOWER DASHBOARD: TARGET LOCK - ESE SAFE-LINE MATRIX */}
-      <div className="sao-panel p-6 border-t-2 border-sao-purple space-y-5">
+      <div className="sao-panel p-4 sm:p-6 border-t-2 border-sao-purple space-y-5">
         {/* Header with Overall Target SGPA Badge */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sao-border pb-3">
           <div>

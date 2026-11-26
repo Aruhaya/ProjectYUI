@@ -105,181 +105,245 @@ body {
 }
 
 /* =========================================================================
-   LIGHT THEMES (Warm Off-White / Parchment - No Harsh Flashbang Glare)
+   LIGHT THEMES (2 Completely Distinct Aesthetics - Zero Flashbang Glare)
+   Theme 4: CHALDEA // ARCTIC (Fate - Cool Pale Ice Silver & Royal Cobalt Blue)
+   Theme 5: VALLEY // WIND CODEX (Ghibli - Warm Vintage Linen & Forest Pine/Amber)
    ========================================================================= */
 
-/* 4. THEME: NIER:AUTOMATA (YoRHa Archive Terminal - Muted Warm Ivory) */
-[data-theme="nier"] {
-  --theme-bg: #e4e1d8;
-  --theme-surface: #d8d4c9;
-  --theme-border: #9c9586;
-  --theme-accent: #78644b;
-  --theme-font-head: 'Space Mono', monospace;
+/* 4. THEME: CHALDEA (Arctic Observation Facility - Cool Frost Light) */
+[data-theme="chaldea"] {
+  --theme-bg: #eef2f6;
+  --theme-surface: #ffffff;
+  --theme-border: #94a3b8;
+  --theme-accent: #1d4ed8;
+  --theme-font-head: 'Orbitron', 'Space Mono', monospace;
   --theme-font-body: 'Share Tech Mono', monospace;
 }
-[data-theme="nier"] body,
-[data-theme="nier"].app-container {
-  background-color: #e4e1d8;
+[data-theme="chaldea"] body,
+[data-theme="chaldea"].app-container {
+  background-color: #eef2f6;
   background-image: 
-    radial-gradient(circle at 10% 20%, #ebe8df 0%, #dbd7cc 100%);
-  color: #242422;
+    radial-gradient(circle at 10% 20%, #f8fafc 0%, #e2e8f0 100%);
+  color: #0f172a;
   font-family: var(--theme-font-head);
 }
-[data-theme="nier"] .sao-panel {
-  background-color: #d8d4c9;
-  border-color: #a69f90;
-  border-radius: 0.25rem;
-  box-shadow: 0 2px 8px rgba(50, 45, 35, 0.08);
-  color: #242422;
+[data-theme="chaldea"] .sao-panel {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  color: #0f172a;
 }
-[data-theme="nier"] .sao-panel:hover {
-  border-color: #78644b;
-  box-shadow: 0 4px 16px rgba(120, 100, 75, 0.2);
+[data-theme="chaldea"] .sao-panel:hover {
+  border-color: #1d4ed8;
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.18);
 }
 
-/* 5. THEME: ZELDA TOTK (Purah Pad / Zonai Ancient Parchment) */
-[data-theme="zonai"] {
-  --theme-bg: #eae5d7;
-  --theme-surface: #dfd8c7;
-  --theme-border: #a89d84;
-  --theme-accent: #007a82;
-  --theme-font-head: 'Orbitron', 'Space Grotesk', sans-serif;
+/* 5. THEME: VALLEY (Windship Airway Codex - Warm Vintage Linen Light) */
+[data-theme="valley"] {
+  --theme-bg: #f7f3eb;
+  --theme-surface: #ece3d4;
+  --theme-border: #b8a892;
+  --theme-accent: #15803d;
+  --theme-font-head: 'Space Grotesk', sans-serif;
   --theme-font-body: 'Share Tech Mono', monospace;
 }
-[data-theme="zonai"] body,
-[data-theme="zonai"].app-container {
-  background-color: #eae5d7;
+[data-theme="valley"] body,
+[data-theme="valley"].app-container {
+  background-color: #f7f3eb;
   background-image: 
-    radial-gradient(circle at 90% 10%, #f0ecdf 0%, #e2dcce 100%);
-  color: #1c2128;
+    radial-gradient(circle at 90% 10%, #fdfbf7 0%, #ede6d9 100%);
+  color: #261c14;
   font-family: var(--theme-font-head);
 }
-[data-theme="zonai"] .sao-panel {
-  background-color: #dfd8c7;
-  border-color: #b0a58b;
-  border-radius: 0.5rem;
-  box-shadow: 0 2px 8px rgba(30, 45, 45, 0.08);
-  color: #1c2128;
+[data-theme="valley"] .sao-panel {
+  background-color: #ece3d4;
+  border-color: #c4b5a0;
+  border-radius: 0.375rem;
+  box-shadow: 0 4px 14px rgba(60, 40, 20, 0.07);
+  color: #261c14;
 }
-[data-theme="zonai"] .sao-panel:hover {
-  border-color: #007a82;
-  box-shadow: 0 4px 16px rgba(0, 122, 130, 0.2);
+[data-theme="valley"] .sao-panel:hover {
+  border-color: #15803d;
+  box-shadow: 0 6px 18px rgba(21, 128, 61, 0.18);
+}
+
+/* Bulletproof Navbar Text Contrast for Both Light & Dark Modes */
+.skin-nav-container {
+  background-color: rgba(0, 0, 0, 0.6);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.skin-nav-btn {
+  color: rgba(255, 255, 255, 0.7);
+}
+.skin-nav-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.skin-nav-btn.active {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+[data-theme="chaldea"] .skin-nav-container,
+[data-theme="valley"] .skin-nav-container {
+  background-color: rgba(0, 0, 0, 0.07) !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+[data-theme="chaldea"] .skin-nav-btn,
+[data-theme="valley"] .skin-nav-btn {
+  color: #1e293b !important;
+  font-weight: 600;
+}
+[data-theme="chaldea"] .skin-nav-btn:hover,
+[data-theme="valley"] .skin-nav-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+  color: #0f172a !important;
+}
+[data-theme="chaldea"] .skin-nav-btn.active {
+  background-color: #ffffff !important;
+  color: #1d4ed8 !important;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+[data-theme="valley"] .skin-nav-btn.active {
+  background-color: #fdfbf7 !important;
+  color: #15803d !important;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="chaldea"] .theme-nav-title {
+  color: #0f172a !important;
+}
+[data-theme="valley"] .theme-nav-title {
+  color: #261c14 !important;
+}
+[data-theme="chaldea"] .theme-nav-badge {
+  color: #1d4ed8 !important;
+}
+[data-theme="valley"] .theme-nav-badge {
+  color: #15803d !important;
 }
 
 /* Light Theme Text & Surface Inversions */
-[data-theme="nier"] .text-white,
-[data-theme="zonai"] .text-white {
-  color: #1f2024 !important;
+[data-theme="chaldea"] .text-white,
+[data-theme="valley"] .text-white {
+  color: #0f172a !important;
 }
-[data-theme="nier"] .text-white\/90,
-[data-theme="zonai"] .text-white\/90 {
-  color: #292a30 !important;
+[data-theme="chaldea"] .text-white\/90,
+[data-theme="valley"] .text-white\/90 {
+  color: #1e293b !important;
 }
-[data-theme="nier"] .text-white\/80,
-[data-theme="zonai"] .text-white\/80 {
-  color: #383a42 !important;
+[data-theme="chaldea"] .text-white\/80,
+[data-theme="valley"] .text-white\/80 {
+  color: #334155 !important;
 }
-[data-theme="nier"] .text-white\/70,
-[data-theme="zonai"] .text-white\/70 {
-  color: #4a4c57 !important;
+[data-theme="chaldea"] .text-white\/70,
+[data-theme="valley"] .text-white\/70 {
+  color: #475569 !important;
 }
-[data-theme="nier"] .text-white\/60,
-[data-theme="zonai"] .text-white\/60 {
-  color: #5c5e6b !important;
+[data-theme="chaldea"] .text-white\/60,
+[data-theme="valley"] .text-white\/60 {
+  color: #64748b !important;
 }
-[data-theme="nier"] .text-white\/50,
-[data-theme="zonai"] .text-white\/50 {
-  color: #6e7180 !important;
+[data-theme="chaldea"] .text-white\/50,
+[data-theme="valley"] .text-white\/50 {
+  color: #64748b !important;
 }
-[data-theme="nier"] .text-white\/40,
-[data-theme="zonai"] .text-white\/40 {
-  color: #828594 !important;
+[data-theme="chaldea"] .text-white\/40,
+[data-theme="valley"] .text-white\/40 {
+  color: #94a3b8 !important;
 }
-[data-theme="nier"] .text-white\/30,
-[data-theme="zonai"] .text-white\/30 {
-  color: #9699a8 !important;
+[data-theme="chaldea"] .text-white\/30,
+[data-theme="valley"] .text-white\/30 {
+  color: #cbd5e1 !important;
 }
 
-[data-theme="nier"] .text-sao-text,
-[data-theme="zonai"] .text-sao-text {
-  color: #242422 !important;
+[data-theme="chaldea"] .text-sao-text,
+[data-theme="valley"] .text-sao-text {
+  color: #0f172a !important;
 }
-[data-theme="nier"] .text-sao-text\/90,
-[data-theme="zonai"] .text-sao-text\/90 {
-  color: #2b2b28 !important;
+[data-theme="chaldea"] .text-sao-text\/90,
+[data-theme="valley"] .text-sao-text\/90 {
+  color: #1e293b !important;
 }
-[data-theme="nier"] .text-sao-text\/70,
-[data-theme="zonai"] .text-sao-text\/70 {
-  color: #4f5049 !important;
+[data-theme="chaldea"] .text-sao-text\/70,
+[data-theme="valley"] .text-sao-text\/70 {
+  color: #334155 !important;
 }
-[data-theme="nier"] .text-sao-text\/60,
-[data-theme="zonai"] .text-sao-text\/60 {
-  color: #5f6057 !important;
+[data-theme="chaldea"] .text-sao-text\/60,
+[data-theme="valley"] .text-sao-text\/60 {
+  color: #475569 !important;
 }
-[data-theme="nier"] .text-sao-text\/50,
-[data-theme="zonai"] .text-sao-text\/50 {
-  color: #707368 !important;
+[data-theme="chaldea"] .text-sao-text\/50,
+[data-theme="valley"] .text-sao-text\/50 {
+  color: #64748b !important;
 }
-[data-theme="nier"] .text-sao-text\/40,
-[data-theme="zonai"] .text-sao-text\/40 {
-  color: #838578 !important;
+[data-theme="chaldea"] .text-sao-text\/40,
+[data-theme="valley"] .text-sao-text\/40 {
+  color: #94a3b8 !important;
 }
 
 /* Light Theme Card Inner Backgrounds */
-[data-theme="nier"] .bg-sao-bg,
-[data-theme="nier"] .bg-sao-bg\/70,
-[data-theme="nier"] .bg-sao-bg\/80,
-[data-theme="nier"] .bg-sao-bg\/60 {
-  background-color: #cfcbbe !important;
+[data-theme="chaldea"] .bg-sao-bg,
+[data-theme="chaldea"] .bg-sao-bg\/70,
+[data-theme="chaldea"] .bg-sao-bg\/80,
+[data-theme="chaldea"] .bg-sao-bg\/60 {
+  background-color: #f1f5f9 !important;
 }
-[data-theme="zonai"] .bg-sao-bg,
-[data-theme="zonai"] .bg-sao-bg\/70,
-[data-theme="zonai"] .bg-sao-bg\/80,
-[data-theme="zonai"] .bg-sao-bg\/60 {
-  background-color: #d6cfbe !important;
-}
-
-[data-theme="nier"] .bg-sao-surface,
-[data-theme="nier"] .bg-sao-surface\/70 {
-  background-color: #ded9cd !important;
-  color: #242422 !important;
-}
-[data-theme="zonai"] .bg-sao-surface,
-[data-theme="zonai"] .bg-sao-surface\/70 {
-  background-color: #e4dece !important;
-  color: #1c2128 !important;
+[data-theme="valley"] .bg-sao-bg,
+[data-theme="valley"] .bg-sao-bg\/70,
+[data-theme="valley"] .bg-sao-bg\/80,
+[data-theme="valley"] .bg-sao-bg\/60 {
+  background-color: #e4dbc9 !important;
 }
 
-[data-theme="nier"] .border-sao-border,
-[data-theme="nier"] .border-sao-border\/40,
-[data-theme="nier"] .border-sao-border\/50 {
-  border-color: #a8a090 !important;
+[data-theme="chaldea"] .bg-sao-surface,
+[data-theme="chaldea"] .bg-sao-surface\/70 {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
 }
-[data-theme="zonai"] .border-sao-border,
-[data-theme="zonai"] .border-sao-border\/40,
-[data-theme="zonai"] .border-sao-border\/50 {
-  border-color: #b0a48b !important;
+[data-theme="valley"] .bg-sao-surface,
+[data-theme="valley"] .bg-sao-surface\/70 {
+  background-color: #eee7db !important;
+  color: #261c14 !important;
+}
+
+[data-theme="chaldea"] .border-sao-border,
+[data-theme="chaldea"] .border-sao-border\/40,
+[data-theme="chaldea"] .border-sao-border\/50 {
+  border-color: #cbd5e1 !important;
+}
+[data-theme="valley"] .border-sao-border,
+[data-theme="valley"] .border-sao-border\/40,
+[data-theme="valley"] .border-sao-border\/50 {
+  border-color: #c4b5a0 !important;
 }
 
 /* Color Accent Adaptations for Light Themes */
-[data-theme="nier"] .text-sao-blue { color: #325a7d !important; }
-[data-theme="nier"] .text-sao-mint { color: #286b40 !important; }
-[data-theme="nier"] .text-sao-purple { color: #5f3e7a !important; }
-[data-theme="nier"] .text-sao-peach { color: #8a5023 !important; }
+[data-theme="chaldea"] .text-sao-blue { color: #1d4ed8 !important; }
+[data-theme="chaldea"] .text-sao-mint { color: #059669 !important; }
+[data-theme="chaldea"] .text-sao-purple { color: #7c3aed !important; }
+[data-theme="chaldea"] .text-sao-peach { color: #ea580c !important; }
 
-[data-theme="zonai"] .text-sao-blue { color: #00707a !important; }
-[data-theme="zonai"] .text-sao-mint { color: #236940 !important; }
-[data-theme="zonai"] .text-sao-purple { color: #69407d !important; }
-[data-theme="zonai"] .text-sao-peach { color: #945719 !important; }
+[data-theme="valley"] .text-sao-blue { color: #0284c7 !important; }
+[data-theme="valley"] .text-sao-mint { color: #15803d !important; }
+[data-theme="valley"] .text-sao-purple { color: #854d0e !important; }
+[data-theme="valley"] .text-sao-peach { color: #c2410c !important; }
 
 /* Light Theme Input & Select Elements */
-[data-theme="nier"] select,
-[data-theme="nier"] input,
-[data-theme="zonai"] select,
-[data-theme="zonai"] input {
-  background-color: #cfcbbf !important;
-  color: #1f2024 !important;
-  border-color: #9e9584 !important;
+[data-theme="chaldea"] select,
+[data-theme="chaldea"] input {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #94a3b8 !important;
+}
+[data-theme="valley"] select,
+[data-theme="valley"] input {
+  background-color: #dfd5c3 !important;
+  color: #261c14 !important;
+  border-color: #ad9e87 !important;
 }
 
 /* Base Panel Rules */

@@ -17,22 +17,22 @@ export default function RadialMenu({ setActiveTab, theme = 'sao' }) {
   let HubIcon = Shield;
   let hubBadge = 'SAO';
 
-  if (theme === 'cyberpunk') {
+  if (theme === 'cyberpunk' || theme === 'netrunner') {
     hubStyle = 'bg-[#fcee0a] text-black shadow-[0_0_15px_rgba(252,238,10,0.5)] border-black';
     HubIcon = Zap;
     hubBadge = 'NET';
-  } else if (theme === 'persona') {
+  } else if (theme === 'persona' || theme === 'phantom') {
     hubStyle = 'bg-[#e60012] text-white shadow-[0_0_15px_rgba(230,0,18,0.6)] border-white';
     HubIcon = Flame;
     hubBadge = '★ P5';
-  } else if (theme === 'nier') {
-    hubStyle = 'bg-[#78644b] text-[#e4e1d8] shadow-[0_0_15px_rgba(120,100,75,0.4)] border-[#9c9586]';
-    HubIcon = Terminal;
-    hubBadge = 'POD';
-  } else if (theme === 'zonai') {
-    hubStyle = 'bg-[#007a82] text-[#eae5d7] shadow-[0_0_15px_rgba(0,122,130,0.4)] border-[#a89d84]';
+  } else if (theme === 'chaldea' || theme === 'nier') {
+    hubStyle = 'bg-[#1d4ed8] text-white shadow-[0_0_15px_rgba(29,78,216,0.4)] border-[#0284c7]';
+    HubIcon = Shield;
+    hubBadge = 'ARC';
+  } else if (theme === 'valley' || theme === 'zonai') {
+    hubStyle = 'bg-[#15803d] text-white shadow-[0_0_15px_rgba(21,128,61,0.4)] border-[#b45309]';
     HubIcon = Zap;
-    hubBadge = 'ZON';
+    hubBadge = 'VAL';
   }
 
   return (
@@ -61,14 +61,14 @@ export default function RadialMenu({ setActiveTab, theme = 'sao' }) {
               exit={{ opacity: 0, x: 0, y: 0, scale: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 20, delay: index * 0.04 }}
               className={`absolute top-1 left-1 w-11 h-11 rounded-full flex items-center justify-center font-mono text-xs transition-transform hover:scale-110 ${
-                theme === 'cyberpunk' 
+                theme === 'cyberpunk' || theme === 'netrunner'
                   ? 'bg-black text-[#fcee0a] border-2 border-[#fcee0a] shadow-[0_0_10px_rgba(252,238,10,0.4)]'
-                  : theme === 'persona'
+                  : theme === 'persona' || theme === 'phantom'
                   ? 'bg-black text-[#e60012] border-2 border-[#e60012] shadow-[0_0_10px_rgba(230,0,18,0.5)]'
-                  : theme === 'nier'
-                  ? 'bg-[#d8d4c9] text-[#242422] border-2 border-[#78644b] shadow-[0_0_10px_rgba(120,100,75,0.3)]'
-                  : theme === 'zonai'
-                  ? 'bg-[#dfd8c7] text-[#1c2128] border-2 border-[#007a82] shadow-[0_0_10px_rgba(0,122,130,0.3)]'
+                  : theme === 'chaldea' || theme === 'nier'
+                  ? 'bg-white text-[#0f172a] border-2 border-[#1d4ed8] shadow-[0_2px_10px_rgba(29,78,216,0.25)]'
+                  : theme === 'valley' || theme === 'zonai'
+                  ? 'bg-[#ece4d5] text-[#261c14] border-2 border-[#15803d] shadow-[0_2px_10px_rgba(21,128,61,0.25)]'
                   : 'bg-sao-surface text-sao-blue border border-sao-blue shadow-[0_0_10px_rgba(147,197,253,0.3)]'
               }`}
               title={item.label}

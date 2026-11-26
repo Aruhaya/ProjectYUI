@@ -54,16 +54,16 @@ export default function AttendanceEngine({ store }) {
         </div>
 
         {/* Aggregate Stats */}
-        <div className="flex gap-4">
-          <div className="bg-sao-surface px-4 py-2 rounded-lg border border-sao-mint/40">
+        <div className="flex flex-wrap gap-2 sm:gap-4">
+          <div className="bg-sao-surface px-3 sm:px-4 py-2 rounded-lg border border-sao-mint/40">
             <span className="text-[10px] text-sao-text/60 block">THEORY TOTAL</span>
-            <span className={`text-base font-bold ${theoryPercent >= 75 ? 'text-sao-mint' : 'text-sao-pink'}`}>
+            <span className={`text-sm sm:text-base font-bold ${theoryPercent >= 75 ? 'text-sao-mint' : 'text-sao-pink'}`}>
               {attendedTheoryClasses}/{totalTheoryClasses} ({theoryPercent}%)
             </span>
           </div>
-          <div className="bg-sao-surface px-4 py-2 rounded-lg border border-sao-purple/40">
+          <div className="bg-sao-surface px-3 sm:px-4 py-2 rounded-lg border border-sao-purple/40">
             <span className="text-[10px] text-sao-text/60 block">LAB TOTAL</span>
-            <span className={`text-base font-bold ${labPercent >= 75 ? 'text-sao-purple' : 'text-sao-pink'}`}>
+            <span className={`text-sm sm:text-base font-bold ${labPercent >= 75 ? 'text-sao-purple' : 'text-sao-pink'}`}>
               {attendedLabClasses}/{totalLabClasses} ({labPercent}%)
             </span>
           </div>
@@ -282,7 +282,7 @@ export default function AttendanceEngine({ store }) {
 
       {/* FILTER TABS */}
       <div className="flex items-center justify-between border-b border-sao-border pb-3">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setFilterType('ALL')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
